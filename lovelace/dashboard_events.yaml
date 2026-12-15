@@ -1,0 +1,179 @@
+title: Мероприятия
+views:
+  - title: Управление и статус
+    path: events-dictor
+    icon: mdi:bullhorn-outline
+    type: sections
+    max_columns: 3
+    sections:
+      # ========================================================================
+      # КОЛОНКА 1: Управление, расписание и режимы отладки
+      # ========================================================================
+      - type: grid
+        cards:
+          - type: heading
+            heading: Управление синхронизацией
+            heading_style: title
+            icon: mdi:sync
+
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - entity: sensor.events_status
+                name: Статус последнего прогона
+              - entity: input_datetime.events_last_sync
+                name: Последняя синхронизация
+              - entity: input_datetime.events_autosync_time
+                name: Время автосинхронизации
+              - entity: sensor.events_calendars_total
+                name: Шаблонов в базе (dictor_events)
+
+          - type: grid
+            columns: 1
+            square: false
+            cards:
+              - type: button
+                name: Синхронизировать сейчас
+                icon: mdi:play-circle-outline
+                tap_action:
+                  action: call-service
+                  service: script.events_dictor_sync
+                hold_action:
+                  action: none
+
+              - type: button
+                name: Очистить напоминания сегодня
+                icon: mdi:delete-sweep-outline
+                tap_action:
+                  action: call-service
+                  service: script.events_dictor_clear_today
+                  confirmation:
+                    text: >-
+                      Удалить ВСЕ запланированные на сегодня напоминания из
+                      календарей «Диктор» и «Микрофон»? Действие необратимо.
+
+          - type: entities
+            title: Режимы отладки и диагностики
+            show_header_toggle: false
+            entities:
+              - entity: input_boolean.events_dictor_debug
+                name: Debug-прогон (без создания событий)
+              - entity: input_boolean.events_dictor_verbose
+                name: Подробный лог (DEBUG в журнал)
+              - entity: timer.events_status_refresh
+                name: Таймер обновления статуса
+
+      # ========================================================================
+      # КОЛОНКА 2: Ближайшие анонсы и очереди на сегодня
+      # ========================================================================
+      - type: grid
+        cards:
+          - type: heading
+            heading: Ближайшие анонсы
+            heading_style: title
+            icon: mdi:clock-alert-outline
+
+          - type: entities
+            title: Канал «Диктор» (MP3)
+            show_header_toggle: false
+            entities:
+              - entity: sensor.events_nearest_dictor
+                name: Следующий анонс
+              - entity: sensor.events_time_to_dictor
+                name: Осталось до эфира
+              - type: attribute
+                entity: sensor.events_nearest_dictor
+                attribute: start
+                name: Время запуска
+              - type: attribute
+                entity: sensor.events_nearest_dictor
+                attribute: location
+                name: Аудиофайл (URL)
+
+          - type: entities
+            title: Канал «Микрофон» (TTS)
+            show_header_toggle: false
+            entities:
+              - entity: sensor.events_nearest_microphone
+                name: Следующий анонс
+              - entity: sensor.events_time_to_microphone
+                name: Осталось до эфира
+              - type: attribute
+                entity: sensor.events_nearest_microphone
+                attribute: start
+                name: Время запуска
+              - type: attribute
+                entity: sensor.events_nearest_microphone
+                attribute: location
+                name: Локация
+
+          - type: markdown
+            title: Списки анонсов на сегодня
+            content: >-
+              ### 🔊 Диктор (`calendar.dictor`)
+              {% set d_list = state_attr('sensor.events_status', 'dictor_today') or [] %}
+              {% if d_list | length > 0 %}
+                {% for item in d_list %}
+              - {{ item }}
+                {% endfor %}
+              {% else %}
+              *Нет запланированных событий*
+              {% endif %}
+
+              ---
+
+              ### 🎙️ Микрофон (`calendar.microphone`)
+              {% set m_list = state_attr('sensor.events_status', 'microphone_today') or [] %}
+              {% if m_list | length > 0 %}
+                {% for item in m_list %}
+              - {{ item }}
+                {% endfor %}
+              {% else %}
+              *Нет запланированных событий*
+              {% endif %}
+
+      # ========================================================================
+      # КОЛОНКА 3: Счётчики статистики и календари
+      # ========================================================================
+      - type: grid
+        cards:
+          - type: heading
+            heading: Статистика и счётчики
+            heading_style: title
+            icon: mdi:chart-box-outline
+
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - entity: counter.events_api_count
+                name: Событий в API (последний запуск)
+              - entity: counter.events_calendars_found
+                name: Найдено шаблонов
+              - entity: counter.events_created_last_run
+                name: Создано за последний запуск
+              - entity: counter.events_created_today
+                name: Всего создано сегодня
+              - type: divider
+              - entity: counter.events_skipped_dedup
+                name: Пропущено (дубликаты)
+              - entity: counter.events_skipped_past
+                name: Пропущено (в прошлом)
+              - entity: counter.events_skipped_busy
+                name: Пропущено (слоты заняты)
+              - entity: counter.events_not_found
+                name: Не найдено в базе (NOT FOUND)
+
+          - type: button
+            name: Сбросить все счётчики
+            icon: mdi:counter
+            tap_action:
+              action: call-service
+              service: script.events_dictor_reset_counters
+              confirmation:
+                text: Обнулить все 8 счётчиков статистики?
+
+          - type: calendar
+            initial_view: listDay
+            entities:
+              - calendar.dictor
+              - calendar.microphone

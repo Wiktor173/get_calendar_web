@@ -1,0 +1,73 @@
+# ==========================================
+# Home Assistant: системные файлы, БД и логи
+# ==========================================
+.storage/
+.cloud/
+.google.token
+.HA_VERSION
+deps/
+tts/
+backups/
+media/
+share/
+image/
+www/community/
+
+# Базы данных и журналы
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.log.*
+home-assistant.log*
+OZW_Log.txt
+
+# Секреты и ключи (защита от случайного чтения)
+secrets.yaml
+known_devices.yaml
+ip_bans.yaml
+*.pem
+*.key
+*.crt
+.env
+
+# ==========================================
+# ESPHome: артефакты сборки и компиляции
+# ==========================================
+.esphome/
+esphome/.esphome/
+**/.esphome/
+.pioenvs/
+.piolibdeps/
+*.bin
+*.elf
+*.uf2
+
+# ==========================================
+# Сторонние компоненты и кеш Python / Git
+# ==========================================
+# Раскомментируйте строку ниже, если не планируете править код HACS-интеграций
+# custom_components/
+
+__pycache__/
+*.py[cod]
+*$py.class
+.git/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+
+# Архивы и временные файлы
+*.bak
+*.log
+
+/doc/
+TZ.md
+TZ_LLM.md
+TECH_SPEC.md
+AGENTS.md
+opencode.json
+
+

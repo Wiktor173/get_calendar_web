@@ -1,0 +1,1956 @@
+homeassistant:
+  customize:
+    # ============================================================
+    #  Календари-словари
+    # ============================================================
+    calendar.dictor:
+      friendly_name: "Диктор"
+      role: "dictor"
+
+    calendar.microphone:
+      friendly_name: "Микрофон"
+      role: "microphone"
+
+    # ============================================================
+    #  10:00 Коллективное парение «Кофе с корицей»
+    # ============================================================
+    calendar.kofe_s_koritsei:
+      friendly_name: 'Кофе с корицей'
+      web_name: 'Коллективное парение «Кофе с корицей»'
+      web_place: 'Луговая баня'
+      time_delta: '00:01:00'
+      content_zone: 'zone_4'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: ''
+      url_file_mp3_2: ''
+      url_file_mp3_3: ''
+      url_file_txt_0: ''
+      url_file_txt_1: ''
+      url_file_txt_2: ''
+      url_file_txt_3: ''
+
+    # ============================================================
+    #  11:00 / 18:30 Дыхательная гимнастика «Вдох-выдох»
+    # ============================================================
+    calendar.dyhatelnaya_gimnastika:
+      friendly_name: 'Вдох-выдох'
+      web_name: 'Дыхательная гимнастика «Вдох-выдох»'
+      web_place: 'Комната соляного тумана'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/dyhatelnaya_gimnastika/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/dyhatelnaya_gimnastika/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/dyhatelnaya_gimnastika/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/dyhatelnaya_gimnastika/txt_3.txt'
+
+    # ============================================================
+    #  11:30 Аквааэробика «Бодрое утро»
+    #  ЭТА запись — только УЛИЧНЫЙ бассейн (пт). Крытый (вт,
+    #  «Термальный бассейн, 1 этаж») матчится bodroe_utro_terma.
+    # ============================================================
+    calendar.bodroe_utro:
+      friendly_name: 'Бодрое утро'
+      web_name: 'Аквааэробика «Бодрое утро»'
+      web_place: 'Уличный термальный бассейн'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/bodroe_utro/sektor_gaza_sektor_gaza.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/bodroe_utro/KillaGram_Дед_Афанасий_2.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/bodroe_utro/Янтарный_рассвет_русская_баня_5мин.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/bodroe_utro/Янтарный_рассвет_русская_баня_15мин.txt'
+
+    # ============================================================
+    #  12:00 Коллективное парение «Дыхание Земли»
+    # ============================================================
+    calendar.dyhanie_zemli:
+      friendly_name: 'Дыхание Земли'
+      web_name: 'Коллективное парение «Дыхание Земли»'
+      web_place: 'Русская баня'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/dyhanie_zemli/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/dyhanie_zemli/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/dyhanie_zemli/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/dyhanie_zemli/txt_3.txt'
+
+    # ============================================================
+    #  12:30 Мастер-класс по грязелечению (женский)
+    # ============================================================
+    calendar.gryazhelechenie_zhenskiy:
+      friendly_name: 'Грязелечение (женский)'
+      web_name: 'Мастер-класс по грязелечению (женский)'
+      web_place: '1 этаж (женская территория)'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/gryazhelechenie_zhenskiy/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/gryazhelechenie_zhenskiy/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/gryazhelechenie_zhenskiy/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/gryazhelechenie_zhenskiy/txt_3.txt'
+
+    # ============================================================
+    #  19:15 Мастер-класс по грязелечению (мужской)
+    # ============================================================
+    calendar.gryazhelechenie_muzhskoy:
+      friendly_name: 'Грязелечение (мужской)'
+      web_name: 'Мастер-класс по грязелечению (мужской)'
+      web_place: '1 этаж (мужская территория)'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/gryazhelechenie_muzhskoy/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/gryazhelechenie_muzhskoy/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/gryazhelechenie_muzhskoy/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/gryazhelechenie_muzhskoy/txt_3.txt'
+
+    # ============================================================
+    #  12:30 Детская аквааэробика «Поймай волну»
+    # ============================================================
+    calendar.poymay_volnu:
+      friendly_name: 'Поймай волну'
+      web_name: 'Детская аквааэробика «Лови волну»'
+      web_place: 'Детский бассейн'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/poymay_volnu/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/poymay_volnu/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/poymay_volnu/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/poymay_volnu/txt_3.txt'
+
+    # ============================================================
+    #  13:00 Коллективное парение «Освежающий вихрь: мята и цитрус»
+    # ============================================================
+    calendar.osvezhayushchiy_vihr:
+      friendly_name: 'Освежающий вихрь'
+      web_name: 'Коллективное парение «Освежающий вихрь: мята и цитрус»'
+      web_place: 'Луговая баня'
+      time_delta: '00:01:00'
+      content_zone: 'zone_4'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/osvezhayushchiy_vihr/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/osvezhayushchiy_vihr/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/osvezhayushchiy_vihr/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/osvezhayushchiy_vihr/txt_3.txt'
+
+    # ============================================================
+    #  13:30 Теплая практика «Слушай тело»
+    # ============================================================
+    calendar.slushay_telo:
+      friendly_name: 'Слушай тело'
+      web_name: 'Теплая практика «Слушай тело»'
+      web_place: 'Можжевеловая сауна'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/slushay_telo/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/slushay_telo/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/slushay_telo/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/slushay_telo/txt_3.txt'
+
+    # ============================================================
+    #  14:00 Коллективное женское парение «Красна-девица»
+    # ============================================================
+    calendar.krasna_devitsa:
+      friendly_name: 'Красна-девица'
+      web_name: 'Коллективное женское парение «Красна-девица»'
+      web_place: 'Матрешка'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/krasna_devitsa/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/krasna_devitsa/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/krasna_devitsa/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/krasna_devitsa/txt_3.txt'
+
+    # ============================================================
+    #  14:00 Коллективное мужское парение «Былинный жар»
+    # ============================================================
+    calendar.bylinny_zhar:
+      friendly_name: 'Былинный жар'
+      web_name: 'Коллективное мужское парение «Былинный жар»'
+      web_place: 'Дебрянск'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/bylinny_zhar/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/bylinny_zhar/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/bylinny_zhar/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/bylinny_zhar/txt_3.txt'
+
+    # ============================================================
+    #  14:30 Аквааэробика «Энергия воды»
+    # ============================================================
+    calendar.energiya_vody:
+      friendly_name: 'Энергия воды'
+      web_name: 'Аквааэробика «Энергия воды»'
+      web_place: 'Уличный термальный бассейн'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/energiya_vody/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/energiya_vody/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/energiya_vody/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/energiya_vody/txt_3.txt'
+
+    # ============================================================
+    #  15:00 Коллективное парение «Дары леса: старинный жар»
+    # ============================================================
+    calendar.dary_lesa:
+      friendly_name: 'Дары леса'
+      web_name: 'Коллективное парение «Дары леса: старинный жар» '
+      web_place: 'Деревенская баня'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/dary_lesa/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/dary_lesa/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/dary_lesa/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/dary_lesa/txt_3.txt'
+
+    # ============================================================
+    #  15:00 Коллективное парение «Душистый сбор: мята, чабрец, зверобой»
+    # ============================================================
+    calendar.dushistyy_sbor:
+      friendly_name: 'Душистый сбор'
+      web_name: 'Коллективное парение «Душистый сбор: мята, чабрец, зверобой»'
+      web_place: 'Деревенская баня'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/dushistyy_sbor/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/dushistyy_sbor/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/dushistyy_sbor/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/dushistyy_sbor/txt_3.txt'
+
+    # ============================================================
+    #  15:30 Тёплая практика «Бикрам-йога»
+    # ============================================================
+    calendar.bikram_yoga:
+      friendly_name: 'Бикрам-йога'
+      web_name: 'Тёплая практика «Бикрам-йога»'
+      web_place: 'Гималайская сауна'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/bikram_yoga/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/bikram_yoga/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/bikram_yoga/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/bikram_yoga/txt_3.txt'
+
+    # ============================================================
+    #  15:30 Шоу-парение для детей «В гостях у сказки»
+    # ============================================================
+    calendar.v_gostyah_u_skazki:
+      friendly_name: 'В гостях у сказки'
+      web_name: 'Шоу-парение для детей «В гостях у сказки»'
+      web_place: 'АЭРОПЕКАРНЯ'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/v_gostyah_u_skazki/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/v_gostyah_u_skazki/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/v_gostyah_u_skazki/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/v_gostyah_u_skazki/txt_3.txt'
+
+    # ============================================================
+    #  15:30 Теплая практика «Арома-медитация»
+    #  (в API встречается с неразрывным дефисом «Арома‑медитация»)
+    # ============================================================
+    calendar.aroma_meditatsiya:
+      friendly_name: 'Арома-медитация'
+      web_name: 'Теплая практика «Арома‑медитация»'
+      web_place: 'Гималайская сауна'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/aroma_meditatsiya/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/aroma_meditatsiya/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/aroma_meditatsiya/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/aroma_meditatsiya/txt_3.txt'
+
+    # ============================================================
+    #  16:00 Коллективное парение «Шёпот печки»
+    # ============================================================
+    calendar.shepot_pechki:
+      friendly_name: 'Шёпот печки'
+      web_name: 'Коллективное парение «Шёпот печки»'
+      web_place: 'Русская баня'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/shepot_pechki/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/shepot_pechki/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/shepot_pechki/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/shepot_pechki/txt_3.txt'
+
+    # ============================================================
+    #  16:30 Пенная дискотека «Сказочные облака»
+    # ============================================================
+    calendar.skazachnye_oblaka:
+      friendly_name: 'Сказочные облака'
+      web_name: 'Пенная дискотека «Сказочные облака» '
+      web_place: 'Детский бассейн'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/skazachnye_oblaka/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/skazachnye_oblaka/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/skazachnye_oblaka/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/skazachnye_oblaka/txt_3.txt'
+
+    # ============================================================
+    #  16:00 Коллективное парение «Огненная ягода»
+    # ============================================================
+    calendar.ognennaya_yagoda:
+      friendly_name: 'Огненная ягода'
+      web_name: 'Коллективное парение «Огненная ягода» '
+      web_place: 'Русская баня'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/ognennaya_yagoda/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/ognennaya_yagoda/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/ognennaya_yagoda/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/ognennaya_yagoda/txt_3.txt'
+
+    # ============================================================
+    #  17:00 Групповая тренировка «Йога для начинающих и гвоздестояние»
+    # ============================================================
+    calendar.yoga_gvozdestoyanie:
+      friendly_name: 'Йога и гвоздестояние'
+      web_name: 'Групповая тренировка «Путь к спокойствию: йога и гвоздестояние»'
+      web_place: 'Термальный зал'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/yoga_gvozdestoyanie/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/yoga_gvozdestoyanie/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/yoga_gvozdestoyanie/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/yoga_gvozdestoyanie/txt_3.txt'
+
+    # ============================================================
+    #  17:00 Групповая тренировка «Мягкая расстяжка»
+    #  (орфография «расстяжка» — ТАК В API, не исправлять;
+    #  mp3 не задан → напоминания уходят в Microphone)
+    # ============================================================
+    calendar.myagkaya_rasstyazhka:
+      friendly_name: 'Мягкая расстяжка'
+      web_name: 'Групповая тренировка «Мягкая расстяжка»'
+      web_place: 'Термальный зал'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: ''
+      url_file_mp3_2: ''
+      url_file_mp3_3: ''
+      url_file_txt_0: ''
+      url_file_txt_1: ''
+      url_file_txt_2: ''
+      url_file_txt_3: ''
+
+    # ============================================================
+    #  17:00 Теплая практика «Дыхание трав»
+    # ============================================================
+    calendar.dyhanie_trav:
+      friendly_name: 'Дыхание трав'
+      web_name: 'Теплая практика «Дыхание трав»'
+      web_place: 'Альпийская баня'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/dyhanie_trav/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/dyhanie_trav/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/dyhanie_trav/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/dyhanie_trav/txt_3.txt'
+
+    # ============================================================
+    #  17:30 Коллективное парение «Золотая благодать»
+    # ============================================================
+    calendar.zolotaya_blagodat:
+      friendly_name: 'Золотая благодать'
+      web_name: 'Коллективное парение «Золотая благодать» '
+      web_place: 'Русская баня'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/zolotaya_blagodat/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/zolotaya_blagodat/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/zolotaya_blagodat/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/zolotaya_blagodat/txt_3.txt'
+
+    # ============================================================
+    #  17:30 Коллективное парение «Осенний жар»
+    #  ВНИМАНИЕ: реальный entity_id — osenniy_zhar (не osennyy_zhar!)
+    # ============================================================
+    calendar.osenniy_zhar:
+      friendly_name: 'Осенний жар'
+      web_name: 'Коллективное парение «Осенний жар»'
+      web_place: 'Русская баня'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/osenniy_zhar/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/osenniy_zhar/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/osenniy_zhar/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/osenniy_zhar/txt_3.txt'
+
+    # ============================================================
+    #  18:00 Аквааэробика «Танец волн» (уличный / пятница)
+    # ============================================================
+    calendar.tanets_voln:
+      friendly_name: 'Танец волн'
+      web_name: 'Аквааэробика «Танец волн»'
+      web_place: 'Уличный термальный бассейн'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/tanets_voln/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/tanets_voln/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/tanets_voln/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/tanets_voln/txt_3.txt'
+
+    # ============================================================
+    #  19:00 Мастер-класс для детей «Пенный драйв»
+    #  (в API «АЭРОХАММАМ»; двойной пробел в имени сохранён)
+    # ============================================================
+    calendar.pennyy_drayv:
+      friendly_name: 'Пенный драйв'
+      web_name: 'Мастер-класс для детей  «Пенный драйв»'
+      web_place: 'АЭРОХАММАМ'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/pennyy_drayv/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/pennyy_drayv/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/pennyy_drayv/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/pennyy_drayv/txt_3.txt'
+
+    # ============================================================
+    #  10:00 Коллективное парение «Янтарный рассвет»
+    #  (пример существующего календаря — уже настроен ранее)
+    # ============================================================
+    calendar.iantarnyi_rassvet:
+      friendly_name: 'Янтарный рассвет'
+      web_name: 'Коллективное парение «Янтарный рассвет»'
+      web_place: 'Луговая баня'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/iantarnyi_rassvet/KillaGram_3_миллиона.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/iantarnyi_rassvet/sektor_gaza_tuman.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/iantarnyi_rassvet/Янтарный_рассвет_русская_баня_5мин.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/iantarnyi_rassvet/Янтарный_рассвет_русская_баня_15мин.txt'
+
+    # ============================================================
+    #  19:30 Коллективное парение «Хвойный зной»
+    # ============================================================
+    calendar.hvoynyy_znoy:
+      friendly_name: 'Хвойный зной'
+      web_name: 'Коллективное парение «Хвойный зной»'
+      web_place: 'Русская баня'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/hvoynyy_znoy/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/hvoynyy_znoy/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/hvoynyy_znoy/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/hvoynyy_znoy/txt_3.txt'
+
+    # ============================================================
+    #  19:30 Коллективное парение «Пряный вихрь»
+    # ============================================================
+    calendar.pryanyy_vihr:
+      friendly_name: 'Пряный вихрь'
+      web_name: 'Коллективное парение «Пряный вихрь»'
+      web_place: 'Русская баня'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/pryanyy_vihr/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/pryanyy_vihr/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/pryanyy_vihr/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/pryanyy_vihr/txt_3.txt'
+
+    # ============================================================
+    #  19:30 Коллективное парение «Стихия огня»
+    #  (ЗАПИСЬ БЫЛА ОТСУТСТВОВАЛА — добавлена; сущность в лейбле есть)
+    # ============================================================
+    calendar.stihiya_ognya:
+      friendly_name: 'Стихия огня'
+      web_name: 'Коллективное парение «Стихия огня» '
+      web_place: 'Русская баня'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/stihiya_ognya/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/stihiya_ognya/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/stihiya_ognya/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/stihiya_ognya/txt_3.txt'
+
+    # ============================================================
+    #  20:15 Коллективное парение «Сила земли: хрен, да чеснок»
+    # ============================================================
+    calendar.sila_zemli:
+      friendly_name: 'Сила земли'
+      web_name: ' Коллективное парение «Сила земли: хрен, да чеснок»'
+      web_place: 'Банька по-чёрному'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/sila_zemli/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/sila_zemli/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/sila_zemli/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/sila_zemli/txt_3.txt'
+
+    # ============================================================
+    #  20:15 Коллективное парение «Банный завет: солод и хмель»
+    # ============================================================
+    calendar.bannyy_zavet:
+      friendly_name: 'Банный завет'
+      web_name: 'Коллективное парение «Банный завет: солод и хмель»'
+      web_place: 'Банька по-чёрному'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/bannyy_zavet/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/bannyy_zavet/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/bannyy_zavet/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/bannyy_zavet/txt_3.txt'
+
+    # ============================================================
+    #  21:15 Коллективное парение «Тёплый закат»
+    # ============================================================
+    calendar.teplyy_zakat:
+      friendly_name: 'Тёплый закат'
+      web_name: 'Коллективное парение «Тёплый закат»'
+      web_place: 'Русская баня'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/teplyy_zakat/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/teplyy_zakat/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/teplyy_zakat/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/teplyy_zakat/txt_3.txt'
+
+    # ============================================================
+    #  15:30 / 21:15 Коллективное парение «Бархатный пар»
+    #  (ЗАПИСЬ БЫЛА ОТСУТСТВОВАЛА — добавлена; сущность в лейбле есть)
+    # ============================================================
+    calendar.barhatnyy_par:
+      friendly_name: 'Бархатный пар'
+      web_name: 'Коллективное парение «Бархатный пар»'
+      web_place: 'Русская баня'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/barhatnyy_par/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/barhatnyy_par/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/barhatnyy_par/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/barhatnyy_par/txt_3.txt'
+
+    # ============================================================
+    #  18:30 Шоу‑парение для детей «Лесные забавы»
+    #  (в API «Шоу‑парение» с НЕРАЗРЫВНЫМ дефисом U+2011)
+    # ============================================================
+    calendar.lesnye_zabavy:
+      friendly_name: 'Лесные забавы'
+      web_name: 'Шоу‑парение для детей «Лесные забавы»'
+      web_place: 'АЭРОПЕКАРНЯ'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/lesnye_zabavy/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/lesnye_zabavy/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/lesnye_zabavy/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/lesnye_zabavy/txt_3.txt'
+
+    # ============================================================
+    #  Прочие события (дочерние / тренировки)
+    # ============================================================
+    calendar.pirozhki_ot_krasnoy_shapochki:
+      friendly_name: 'Пирожки от Красной шапочки'
+      web_name: 'Шоу-парение для детей «Пирожки от Красной шапочки»'
+      web_place: 'АЭРОПЕКАРНЯ'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/pirozhki_ot_krasnoy_shapochki/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/pirozhki_ot_krasnoy_shapochki/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/pirozhki_ot_krasnoy_shapochki/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/pirozhki_ot_krasnoy_shapochki/txt_3.txt'
+
+    calendar.sekrety_pravilnogo_para:
+      friendly_name: 'Секреты правильного пара'
+      web_name: 'МК «Секреты правильного пара»'
+      web_place: 'Травяная сауна'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/sekrety_pravilnogo_para/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/sekrety_pravilnogo_para/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/sekrety_pravilnogo_para/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/sekrety_pravilnogo_para/txt_3.txt'
+
+    calendar.zdorovoe_telo_mfr:
+      friendly_name: 'Здоровое тело: МФР'
+      web_name: 'Групповая тренировка «Здоровое тело: МФР» '
+      web_place: 'Термальный зал'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/zdorovoe_telo_mfr/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/zdorovoe_telo_mfr/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/zdorovoe_telo_mfr/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/zdorovoe_telo_mfr/txt_3.txt'
+
+    calendar.barhatnyy_sezon:
+      friendly_name: 'Бархатный сезон'
+      web_name: 'Теплая практика «Бархатный сезон»'
+      web_place: 'можжевеловая сауна'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/barhatnyy_sezon/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/barhatnyy_sezon/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/barhatnyy_sezon/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/barhatnyy_sezon/txt_3.txt'
+
+    calendar.krepkaya_osanka:
+      friendly_name: 'Крепкая осанка'
+      web_name: 'Групповая тренировка «Крепкая осанка»'
+      web_place: 'термальный зал'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/krepkaya_osanka/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/krepkaya_osanka/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/krepkaya_osanka/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/krepkaya_osanka/txt_3.txt'
+
+    calendar.myach_pilates:
+      friendly_name: 'Мяч-пилатес'
+      web_name: 'Групповая тренировка «Мяч-пилатес»'
+      web_place: 'термальный зал'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/myach_pilates/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/myach_pilates/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/myach_pilates/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/myach_pilates/txt_3.txt'
+
+    calendar.bodroe_utro_terma:
+      friendly_name: 'Бодрое утро (термальный бассейн)'
+      web_name: 'Аквааэробика «Бодрое утро»'
+      web_place: 'термальный бассейн'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/bodroe_utro_terma/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/bodroe_utro_terma/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/bodroe_utro_terma/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/bodroe_utro_terma/txt_3.txt'
+
+    calendar.tanets_voln_terma:
+      friendly_name: 'Танец волн (термальный бассейн)'
+      web_name: 'Аквааэробика «Танец волн»'
+      web_place: 'термальный бассейн'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/tanets_voln_terma/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/tanets_voln_terma/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/tanets_voln_terma/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/tanets_voln_terma/txt_3.txt'
+      
+    calendar.strana_chudes:
+      friendly_name: 'Страна чудес (аэропекарня)'
+      web_name: 'Шоу-парение для детей «Страна чудес»'
+      web_place: '«АЭРОПЕКАРНЯ», 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/strana_chudes/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/strana_chudes/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/strana_chudes/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/strana_chudes/txt_3.txt'      
+
+    # ============================================================
+    #  ЗИМНЕЕ РАСПИСАНИЕ — добавлено 2026-12-07 по живому ответу
+    #  https://aeroterms.ru/ajax/getSchedule.php (день недели: Пн).
+    #  ПЕРЕД ВКЛЮЧЕНИЕМ: создать ics-календари с этими именами
+    #  (id == alias) и повесить на них метку dictor_events;
+    #  залить mp3/txt в /config/www/dictor/<папка>/ — пустые url_*
+    #  и/или отсутствие файлов = TTS-фолбэк (звучит название).
+    # ============================================================
+    # ============================================================
+    #  10:00 Коллективное парение «Морозный рассвет»
+    #  content_zone zone_5: по преемнику «Янтарный рассвет» (10:00, Луговая баня, zone_5)
+    # ============================================================
+    calendar.moroznyi_rassvet:
+      friendly_name: 'Морозный рассвет'
+      web_name: 'Коллективное парение «Морозный рассвет»'
+      web_place: 'Луговая баня, 1 этаж, уличная зона'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/moroznyi_rassvet/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/moroznyi_rassvet/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/moroznyi_rassvet/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/moroznyi_rassvet/txt_3.txt'
+
+    # ============================================================
+    #  11:30 Мягкая аквааэробика «Тёплая волна»
+    #  content_zone zone_6: крытый бассейн — по преемнику «Бодрое утро» терма (zone_6)
+    # ============================================================
+    calendar.teplaia_volna:
+      friendly_name: 'Тёплая волна'
+      web_name: 'Мягкая аквааэробика «Тёплая волна»'
+      web_place: 'Термальный бассейн, 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/teplaia_volna/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/teplaia_volna/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/teplaia_volna/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/teplaia_volna/txt_3.txt'
+
+    # ============================================================
+    #  12:00 Коллективное парение «Зимний лес»
+    # ============================================================
+    calendar.zimnii_les:
+      friendly_name: 'Зимний лес'
+      web_name: 'Коллективное парение «Зимний лес»'
+      web_place: '«Русская баня», 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/zimnii_les/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/zimnii_les/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/zimnii_les/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/zimnii_les/txt_3.txt'
+
+    # ============================================================
+    #  14:00 Коллективное мужское парение «Крепость духа»
+    #  (двойной пробел — сохранён)
+    # ============================================================
+    calendar.krepost_dukha:
+      friendly_name: 'Крепость духа'
+      web_name: 'Коллективное мужское парение «Крепость духа»'
+      web_place: '«Дебрянск»,  мужская территория, 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/krepost_dukha/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/krepost_dukha/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/krepost_dukha/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/krepost_dukha/txt_3.txt'
+
+    # ============================================================
+    #  14:00 Коллективное женское парение «Матрёшки»
+    # ============================================================
+    calendar.matreshki:
+      friendly_name: 'Матрёшки'
+      web_name: 'Коллективное женское парение «Матрёшки»'
+      web_place: '«Матрешка», женская территория, 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/matreshki/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/matreshki/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/matreshki/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/matreshki/txt_3.txt'
+
+    # ============================================================
+    #  14:30 Аквааэробика «Зимний драйв»
+    #  (пробел в начале/конце — сохранён)
+    # ============================================================
+    calendar.zimnii_draiv:
+      friendly_name: 'Зимний драйв'
+      web_name: 'Аквааэробика «Зимний драйв»'
+      web_place: 'Уличный термальный бассейн, 2 этаж '
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/zimnii_draiv/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/zimnii_draiv/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/zimnii_draiv/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/zimnii_draiv/txt_3.txt'
+
+    # ============================================================
+    #  15:00 Ингаляционное парение «Мятно-цитрусовый вихрь»
+    #  content_zone zone_4: по преемнику «Освежающий вихрь: мята и цитрус» (15:00, Луговая баня, zone_4)
+    #  (пробел в начале/конце — сохранён)
+    #  (двойной пробел — сохранён)
+    #  (PAY=Y — платное, sync создаёт ПО 2 напоминания: Диктор −5 мин + Микрофон −15 мин)
+    # ============================================================
+    calendar.miatno_tsitrusovyi_vikhr:
+      friendly_name: 'Мятно-цитрусовый вихрь'
+      web_name: 'Ингаляционное парение «Мятно-цитрусовый вихрь» '
+      web_place: 'Луговая баня, 1 этаж, уличная зона, 550  ₽'
+      time_delta: '00:01:00'
+      content_zone: 'zone_4'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/miatno_tsitrusovyi_vikhr/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/miatno_tsitrusovyi_vikhr/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/miatno_tsitrusovyi_vikhr/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/miatno_tsitrusovyi_vikhr/txt_3.txt'
+
+    # ============================================================
+    #  15:30 Тёплая практика «Снимаем напряжение»
+    #  (пробел в начале/конце — сохранён)
+    # ============================================================
+    calendar.snimaem_napriazhenie:
+      friendly_name: 'Снимаем напряжение'
+      web_name: 'Тёплая практика «Снимаем напряжение»'
+      web_place: 'Альпийская баня, 2 этаж '
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/snimaem_napriazhenie/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/snimaem_napriazhenie/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/snimaem_napriazhenie/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/snimaem_napriazhenie/txt_3.txt'
+
+    # ============================================================
+    #  16:00 Коллективное парение «Снежная благодать»
+    # ============================================================
+    calendar.snezhnaia_blagodat:
+      friendly_name: 'Снежная благодать'
+      web_name: 'Коллективное парение «Снежная благодать»'
+      web_place: '«Русская баня», 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/snezhnaia_blagodat/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/snezhnaia_blagodat/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/snezhnaia_blagodat/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/snezhnaia_blagodat/txt_3.txt'
+
+    # ============================================================
+    #  17:00 Групповая тренировка «Бережная растяжка: поток тела»
+    # ============================================================
+    calendar.berezhnaia_rastiazhka_potok_tela:
+      friendly_name: 'Бережная растяжка: поток тела'
+      web_name: 'Групповая тренировка «Бережная растяжка: поток тела»'
+      web_place: 'Термальный зал, 1 этаж (над кафе «Пропорция»)'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/berezhnaia_rastiazhka_potok_tela/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/berezhnaia_rastiazhka_potok_tela/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/berezhnaia_rastiazhka_potok_tela/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/berezhnaia_rastiazhka_potok_tela/txt_3.txt'
+
+    # ============================================================
+    #  17:30 Коллективное парение «Цитрусовый драйв»
+    # ============================================================
+    calendar.tsitrusovyi_draiv:
+      friendly_name: 'Цитрусовый драйв'
+      web_name: 'Коллективное парение «Цитрусовый драйв»'
+      web_place: '«Русская баня», 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/tsitrusovyi_draiv/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/tsitrusovyi_draiv/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/tsitrusovyi_draiv/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/tsitrusovyi_draiv/txt_3.txt'
+
+    # ============================================================
+    #  17:45 Мастер‑класс для детей «Пенные облака»
+    #  (неразрывный дефис U+2011 — сохранён)
+    # ============================================================
+    calendar.pennye_oblaka:
+      friendly_name: 'Пенные облака'
+      web_name: 'Мастер‑класс для детей «Пенные облака»'
+      web_place: 'АЭРОХАММАМ, 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/pennye_oblaka/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/pennye_oblaka/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/pennye_oblaka/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/pennye_oblaka/txt_3.txt'
+
+    # ============================================================
+    #  18:00 Аквааэробика  «В ритме танца»
+    #  (двойной пробел — сохранён)
+    #  (пробел в начале/конце — сохранён)
+    # ============================================================
+    calendar.v_ritme_tantsa:
+      friendly_name: 'В ритме танца'
+      web_name: 'Аквааэробика  «В ритме танца»'
+      web_place: 'Уличный термальный бассейн, 2 этаж '
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/v_ritme_tantsa/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/v_ritme_tantsa/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/v_ritme_tantsa/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/v_ritme_tantsa/txt_3.txt'
+
+    # ============================================================
+    #  18:30 Коллективное парение «Хмельные традиции. Пар с характером»
+    #  (пробел в начале/конце — сохранён)
+    #  (двойной пробел — сохранён)
+    #  (PAY=Y — платное, sync создаёт ПО 2 напоминания: Диктор −5 мин + Микрофон −15 мин)
+    # ============================================================
+    calendar.khmelnye_traditsii_par_s_kharakterom:
+      friendly_name: 'Хмельные традиции. Пар с характером'
+      web_name: 'Коллективное парение «Хмельные традиции. Пар с характером» '
+      web_place: '«Деревенская баня», уличная зона, 1 этаж, 550  ₽'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/khmelnye_traditsii_par_s_kharakterom/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/khmelnye_traditsii_par_s_kharakterom/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/khmelnye_traditsii_par_s_kharakterom/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/khmelnye_traditsii_par_s_kharakterom/txt_3.txt'
+
+    # ============================================================
+    #  19:30 Коллективное парение «Пряный мороз»
+    # ============================================================
+    calendar.prianyi_moroz:
+      friendly_name: 'Пряный мороз'
+      web_name: 'Коллективное парение «Пряный мороз»'
+      web_place: '«Русская баня», 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/prianyi_moroz/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/prianyi_moroz/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/prianyi_moroz/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/prianyi_moroz/txt_3.txt'
+
+    # ============================================================
+    #  20:15 Коллективное парение «Древний обряд: хрен да чеснок»
+    #  (двойной пробел — сохранён)
+    #  (PAY=Y — платное, sync создаёт ПО 2 напоминания: Диктор −5 мин + Микрофон −15 мин)
+    # ============================================================
+    calendar.drevnii_obriad_khren_da_chesnok:
+      friendly_name: 'Древний обряд: хрен да чеснок'
+      web_name: 'Коллективное парение «Древний обряд: хрен да чеснок»'
+      web_place: '«Деревенская баня», уличная зона, 1 этаж, 550  ₽'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/drevnii_obriad_khren_da_chesnok/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/drevnii_obriad_khren_da_chesnok/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/drevnii_obriad_khren_da_chesnok/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/drevnii_obriad_khren_da_chesnok/txt_3.txt'
+
+    # ============================================================
+    #  21:15 Коллективное парение «Северное сияние»
+    # ============================================================
+    calendar.severnoe_siianie:
+      friendly_name: 'Северное сияние'
+      web_name: 'Коллективное парение «Северное сияние»'
+      web_place: '«Русская баня», 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/severnoe_siianie/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/severnoe_siianie/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/severnoe_siianie/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/severnoe_siianie/txt_3.txt'
+
+
+    # ============================================================
+    #  ЗИМНЕЕ РАСПИСАНИЕ — ВТОРНИК: добавлено 2026-12-08 00:05 МСК
+    #  по живому ответу https://aeroterms.ru/ajax/getSchedule.php
+    #  (API отдаёт только текущий день недели; параметрам не подчиняется).
+    #  Слаги (id календаря = папка mp3/txt) — транслитерация по правилам
+    #  translit-online.ru, режим для URL (yandex.html): ъ/ь выпадают,
+    #  э→eh, lower; дефис режима заменён на '_'.
+    #  ПЕРЕД ВКЛЮЧЕНИЕМ: создать ics-календари с этими именами
+    #  (id == alias) и повесить на них метку dictor_events;
+    #  залить mp3/txt в /config/www/dictor/<папка>/ — пустые url_*
+    #  и/или отсутствие файлов = TTS-фолбэк (звучит название).
+    # ============================================================
+    # ============================================================
+    #  10:00 Коллективное парение «Мороз и солнце»
+    #  content_zone zone_5: по преемникам 10:00 «Янтарный рассвет»/«Морозный рассвет» (Луговая баня, zone_5); у 15:00-записей Луговой бани zone_4
+    # ============================================================
+    calendar.moroz_i_solnce:
+      friendly_name: 'Мороз и солнце'
+      web_name: 'Коллективное парение «Мороз и солнце»'
+      web_place: 'Луговая баня, 1 этаж, уличная зона'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/moroz_i_solnce/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/moroz_i_solnce/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/moroz_i_solnce/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/moroz_i_solnce/txt_3.txt'
+
+    # ============================================================
+    #  12:00 Коллективное парение «Дыхание зимы»
+    #  content_zone zone_5: по преемникам place0 (15 шт., zone одинаковый): barhatnyy_par, dyhanie_zemli, hvoynyy_znoy, ognennaya_yagoda...
+    # ============================================================
+    calendar.dyhanie_zimy:
+      friendly_name: 'Дыхание зимы'
+      web_name: 'Коллективное парение «Дыхание зимы»'
+      web_place: '«Русская баня», 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/dyhanie_zimy/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/dyhanie_zimy/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/dyhanie_zimy/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/dyhanie_zimy/txt_3.txt'
+
+    # ============================================================
+    #  13:00 Коллективное женское парение  «Жар-птица»
+    #  content_zone zone_5: по преемникам place0 (2 шт., zone одинаковый): krasna_devitsa, matreshki
+    #  (двойной пробел — сохранён)
+    # ============================================================
+    calendar.zhar_ptica:
+      friendly_name: 'Жар-птица'
+      web_name: 'Коллективное женское парение  «Жар-птица»'
+      web_place: '«Матрешка», женская территория, 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/zhar_ptica/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/zhar_ptica/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/zhar_ptica/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/zhar_ptica/txt_3.txt'
+
+    # ============================================================
+    #  14:00 Женское парение в хамаме «Тёплый шёлк»
+    #  content_zone zone_5: преемников «Цветочного хаммама» в кастомизации НЕТ; по аналогии с женскими коллективными («Матрешка», zone_5) — ПРОВЕРИТЬ
+    #  (пробел в начале/конце — сохранён)
+    #  (двойной пробел — сохранён)
+    #  (двойной пробел — сохранён)
+    #  (PAY=Y — платное, sync создаёт ПО 2 напоминания: Диктор −5 мин + Микрофон −15 мин)
+    # ============================================================
+    calendar.tyoplyj_shyolk:
+      friendly_name: 'Тёплый шёлк'
+      web_name: 'Женское парение в хамаме «Тёплый шёлк»  '
+      web_place: '«Цветочный хаммам»,  1 этаж, женская территория, 350  ₽'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/tyoplyj_shyolk/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/tyoplyj_shyolk/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/tyoplyj_shyolk/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/tyoplyj_shyolk/txt_3.txt'
+
+    # ============================================================
+    #  14:00 Коллективное мужское парение «Богатырский жар»
+    #  content_zone zone_5: по преемникам place0 (2 шт., zone одинаковый): bylinny_zhar, krepost_dukha
+    #  (двойной пробел — сохранён)
+    # ============================================================
+    calendar.bogatyrskij_zhar:
+      friendly_name: 'Богатырский жар'
+      web_name: 'Коллективное мужское парение «Богатырский жар»'
+      web_place: '«Дебрянск»,  мужская территория, 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/bogatyrskij_zhar/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/bogatyrskij_zhar/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/bogatyrskij_zhar/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/bogatyrskij_zhar/txt_3.txt'
+
+    # ============================================================
+    #  15:00 Коллективное парение  «Дыхание трав: зверобой, полынь, багульник»
+    #  content_zone zone_5: по преемникам place0 (2 шт., zone одинаковый): bannyy_zavet, sila_zemli
+    #  (двойной пробел — сохранён)
+    #  (двойной пробел — сохранён)
+    #  (пробел перед запятой — сохранён)
+    #  (PAY=Y — платное, sync создаёт ПО 2 напоминания: Диктор −5 мин + Микрофон −15 мин)
+    # ============================================================
+    calendar.dyhanie_trav_zveroboj_polyn_bagulnik:
+      friendly_name: 'Дыхание трав: зверобой, полынь, багульник'
+      web_name: 'Коллективное парение  «Дыхание трав: зверобой, полынь, багульник»'
+      web_place: '«Банька по-чёрному», уличная зона, 1 этаж , 550  ₽'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/dyhanie_trav_zveroboj_polyn_bagulnik/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/dyhanie_trav_zveroboj_polyn_bagulnik/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/dyhanie_trav_zveroboj_polyn_bagulnik/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/dyhanie_trav_zveroboj_polyn_bagulnik/txt_3.txt'
+
+    # ============================================================
+    #  15:30 Тёплая практика «Диалог с телом: МФР»
+    #  content_zone zone_5: по преемникам place0 (1 шт., zone одинаковый): sekrety_pravilnogo_para
+    # ============================================================
+    calendar.dialog_s_telom_mfr:
+      friendly_name: 'Диалог с телом: МФР'
+      web_name: 'Тёплая практика «Диалог с телом: МФР»'
+      web_place: 'Травяная сауна, 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/dialog_s_telom_mfr/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/dialog_s_telom_mfr/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/dialog_s_telom_mfr/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/dialog_s_telom_mfr/txt_3.txt'
+
+    # ============================================================
+    #  16:00 Коллективное парение «Снежный вальс»
+    #  content_zone zone_5: по преемникам place0 (15 шт., zone одинаковый): barhatnyy_par, dyhanie_zemli, hvoynyy_znoy, ognennaya_yagoda...
+    # ============================================================
+    calendar.snezhnyj_vals:
+      friendly_name: 'Снежный вальс'
+      web_name: 'Коллективное парение «Снежный вальс»'
+      web_place: '«Русская баня», 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/snezhnyj_vals/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/snezhnyj_vals/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/snezhnyj_vals/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/snezhnyj_vals/txt_3.txt'
+
+    # ============================================================
+    #  17:00 Групповая тренировка «Тело без напряжения: МФР»
+    #  content_zone zone_5: по преемникам place0 (6 шт., zone одинаковый): berezhnaia_rastiazhka_potok_tela, krepkaya_osanka, myach_pilates, myagkaya_rasstyazhka...
+    # ============================================================
+    calendar.telo_bez_napryazheniya_mfr:
+      friendly_name: 'Тело без напряжения: МФР'
+      web_name: 'Групповая тренировка «Тело без напряжения: МФР»'
+      web_place: 'Термальный зал, 1 этаж (над кафе «Пропорция»)'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/telo_bez_napryazheniya_mfr/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/telo_bez_napryazheniya_mfr/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/telo_bez_napryazheniya_mfr/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/telo_bez_napryazheniya_mfr/txt_3.txt'
+
+    # ============================================================
+    #  17:30 Коллективное парение «Морозный жар»
+    #  content_zone zone_5: по преемникам place0 (15 шт., zone одинаковый): barhatnyy_par, dyhanie_zemli, hvoynyy_znoy, ognennaya_yagoda...
+    # ============================================================
+    calendar.moroznyj_zhar:
+      friendly_name: 'Морозный жар'
+      web_name: 'Коллективное парение «Морозный жар»'
+      web_place: '«Русская баня», 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/moroznyj_zhar/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/moroznyj_zhar/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/moroznyj_zhar/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/moroznyj_zhar/txt_3.txt'
+
+    # ============================================================
+    #  18:30 Коллективное парение «Рассольный жар. Отпарим от души»
+    #  content_zone zone_5: по преемникам place0 (4 шт., zone одинаковый): dary_lesa, drevnii_obriad_khren_da_chesnok, dushistyy_sbor, khmelnye_traditsii_par_s_kharakterom
+    #  (двойной пробел — сохранён)
+    #  (PAY=Y — платное, sync создаёт ПО 2 напоминания: Диктор −5 мин + Микрофон −15 мин)
+    # ============================================================
+    calendar.rassolnyj_zhar_otparim_ot_dushi:
+      friendly_name: 'Рассольный жар. Отпарим от души'
+      web_name: 'Коллективное парение «Рассольный жар. Отпарим от души»'
+      web_place: '«Деревенская баня», уличная зона, 1 этаж, 550  ₽'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/rassolnyj_zhar_otparim_ot_dushi/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/rassolnyj_zhar_otparim_ot_dushi/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/rassolnyj_zhar_otparim_ot_dushi/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/rassolnyj_zhar_otparim_ot_dushi/txt_3.txt'
+
+    # ============================================================
+    #  21:15 Коллективное парение «Полярная ночь»
+    #  content_zone zone_5: по преемникам place0 (15 шт., zone одинаковый): barhatnyy_par, dyhanie_zemli, hvoynyy_znoy, ognennaya_yagoda...
+    # ============================================================
+    calendar.polyarnaya_noch:
+      friendly_name: 'Полярная ночь'
+      web_name: 'Коллективное парение «Полярная ночь»'
+      web_place: '«Русская баня», 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/polyarnaya_noch/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/polyarnaya_noch/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/polyarnaya_noch/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/polyarnaya_noch/txt_3.txt'
+
+    # Кастомизация 5 источников, отсутствующих в cast_4 (найдено при проверке среды 09.12.2026)
+    # Место в календаре: всем добавить лейбл dictor_events
+    # Файлы: /config/www/dictor/<слаг>/ (mp3_1.mp3, txt_1.txt; mp3_3/txt_3 — впрок)
+    # После вставки: перезагрузить YAML-конфигурации, затем «Синхронизация» (или ждать 08:55).
+    # Зоны: sauny/zal — zone_5, bassejny — zone_6 (по аналогии с существующими записями).
+    
+    # 1) Тёплая практика «Медитация тепла» — Сильвинитовая сауна (15:30 ср)
+    calendar.meditatsiya_tepla:
+      friendly_name: 'Медитация тепла'
+      web_name: 'Тёплая практика «Медитация тепла»'
+      web_place: 'Сильвинитовая сауна, 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/meditatsiya_tepla/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/meditatsiya_tepla/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/meditatsiya_tepla/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/meditatsiya_tepla/txt_3.txt'
+    
+    # 2) Коллективное парение «Яблочный пирог» — Русская баня (16:00 ср)
+    calendar.iablochnyi_pirog:
+      friendly_name: 'Яблочный пирог'
+      web_name: 'Коллективное парение «Яблочный пирог»'
+      web_place: '«Русская баня», 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/iablochnyi_pirog/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/iablochnyi_pirog/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/iablochnyi_pirog/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/iablochnyi_pirog/txt_3.txt'
+    
+    # 3) Групповая тренировка «Крепкая осанка: сила опоры» — Термальный зал (17:00 ср)
+    #    Отдельный календарь: web_name длиннее вторничного «Крепкая осанка» (без «: сила
+    #    опоры»), равенства нет — как bodroe_utro / bodroe_utro_terma
+    calendar.krepkaya_osanka_sila_opory:
+      friendly_name: 'Крепкая осанка: сила опоры'
+      web_name: 'Групповая тренировка «Крепкая осанка: сила опоры»'
+      web_place: 'Термальный зал, 1 этаж (над кафе «Пропорция»)'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/krepkaya_osanka_sila_opory/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/krepkaya_osanka_sila_opory/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/krepkaya_osanka_sila_opory/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/krepkaya_osanka_sila_opory/txt_3.txt'
+    
+    # 4) Коллективное парение «Зимняя сказка» — Русская баня (17:30 ср)
+    calendar.zimniaia_skazka:
+      friendly_name: 'Зимняя сказка'
+      web_name: 'Коллективное парение «Зимняя сказка»'
+      web_place: '«Русская баня», 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/zimniaia_skazka/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/zimniaia_skazka/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/zimniaia_skazka/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/zimniaia_skazka/txt_3.txt'
+    
+    # 5) Аквааэробика «В ритме танца» — закрытый бассейн (18:00 ср)
+    #    Второй календарь по прецеденту bodroe_utro_terma: существующий
+    #    calendar.v_ritme_tantsa привязан к «Уличный термальный бассейн, 2 этаж»
+    #    (вторник), в среду мероприятие в закрытом «Термальный бассейн, 1 этаж»
+    calendar.v_ritme_tantsa_terma:
+      friendly_name: 'В ритме танца (термальный бассейн)'
+      web_name: 'Аквааэробика «В ритме танца»'
+      web_place: 'Термальный бассейн, 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/v_ritme_tantsa_terma/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/v_ritme_tantsa_terma/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/v_ritme_tantsa_terma/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/v_ritme_tantsa_terma/txt_3.txt'
+    
+    
+
+# ---- ЗИМНЕЕ РАСПИСАНИЕ — ЧЕТВЕРГ, добавлено 2026-12-10 04:10 МСК (проверка нового дня, матчинг 21 слот: 19 OK / 2 MISS) ----
+
+    # 1) Коллективное парение «Новогодний вихрь» — «Русская баня», 1 этаж (12:00-12:10 чт, PAY='', zone_5)
+    calendar.novogodnij_vihr:
+      friendly_name: 'Новогодний вихрь'
+      web_name: 'Коллективное парение «Новогодний вихрь»'
+      web_place: '«Русская баня», 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/novogodnij_vihr/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/novogodnij_vihr/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/novogodnij_vihr/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/novogodnij_vihr/txt_3.txt'
+
+    # 2) Групповая тренировка «Мяч-пилатес: бережное укрепление» — Термальный зал, 1 этаж (над кафе «Пропорция») (17:00-17:20 чт, PAY='', zone_5)
+    calendar.myach_pilates_berezhnoe_ukreplenie:
+      friendly_name: 'Мяч-пилатес: бережное укрепление'
+      web_name: 'Групповая тренировка «Мяч-пилатес: бережное укрепление»'
+      web_place: 'Термальный зал, 1 этаж (над кафе «Пропорция»)'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/myach_pilates_berezhnoe_ukreplenie/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/myach_pilates_berezhnoe_ukreplenie/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/myach_pilates_berezhnoe_ukreplenie/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/myach_pilates_berezhnoe_ukreplenie/txt_3.txt'
+
+    # ============================================================
+    #  Добавлено 2026-12-11 (патч 4newcast): каст для 4 новых
+    #  активностей недели; сущности local_calendar задеплоены
+    #  four_cal 2026-12-09/10, метка dictor_events — тем же деплоем.
+    # ============================================================
+
+    # 1) Тёплая практика «Согревающая йога» — Гималайская сауна, 1 этаж (15:30 пт 11.12 / 13:30 вс 13.12, PAY='' (проверено API 11.12), zone_5)
+    calendar.sogrevayushchaya_joga:
+      friendly_name: 'Согревающая йога'
+      web_name: 'Тёплая практика «Согревающая йога»'
+      web_place: 'Гималайская сауна, 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/sogrevayushchaya_joga/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/sogrevayushchaya_joga/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/sogrevayushchaya_joga/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/sogrevayushchaya_joga/txt_3.txt'
+
+    # 2) Тёплая практика «Дыхание праздника с аромамаслами» — Сильвинитовая сауна, 1 этаж (15:30 сб 12.12 / 15:30 вс 13.12, PAY уточнить в день события, zone_5)
+    calendar.dyhanie_prazdnika_s_aromamaslami:
+      friendly_name: 'Дыхание праздника с аромамаслами'
+      web_name: 'Тёплая практика «Дыхание праздника с аромамаслами»'
+      web_place: 'Сильвинитовая сауна, 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/dyhanie_prazdnika_s_aromamaslami/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/dyhanie_prazdnika_s_aromamaslami/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/dyhanie_prazdnika_s_aromamaslami/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/dyhanie_prazdnika_s_aromamaslami/txt_3.txt'
+
+    # 3) Пенная дискотека «Снежный вихрь» — Детский бассейн, 1 этаж (16:30 сб 12.12, PAY уточнить в день события, zone_6)
+    calendar.snezhnyj_vihr:
+      friendly_name: 'Снежный вихрь'
+      web_name: 'Пенная дискотека «Снежный вихрь»'
+      web_place: 'Детский бассейн, 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/snezhnyj_vihr/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/snezhnyj_vihr/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/snezhnyj_vihr/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/snezhnyj_vihr/txt_3.txt'
+
+    # 4) «Движение легкости: ЛФК - практика» — Термальный зал, 1 этаж (над кафе «Пропорция») (17:00 вс 13.12, PAY уточнить в день события, zone_5)
+    calendar.dvizhenie_legkosti_lfk_praktika:
+      friendly_name: 'Движение легкости: ЛФК - практика'
+      web_name: '«Движение легкости: ЛФК - практика»'
+      web_place: 'Термальный зал, 1 этаж (над кафе «Пропорция»)'
+      time_delta: '00:01:00'
+      content_zone: 'zone_5'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/dvizhenie_legkosti_lfk_praktika/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/dvizhenie_legkosti_lfk_praktika/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/dvizhenie_legkosti_lfk_praktika/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/dvizhenie_legkosti_lfk_praktika/txt_3.txt'
+
+    # ============================================================
+    #  Добавлено 2026-12-11 (патч 3missing): каст для недостающего
+    #  сегодняшнего мероприятия; сущность local_calendar заведена
+    #  этим же деплоем (config_entries + реестр + метка dictor_events).
+    # ============================================================
+
+    # 1) Коллективное парение в хаммаме «Бархатный пар востока» — АЭРОХАММАМ, 1 этаж (13:00 пт 11.12, PAY=Y (проверено API 11.12) — offset_1 и offset_3, zone_6)
+    calendar.barhatnyj_par_vostoka:
+      friendly_name: 'Бархатный пар востока'
+      web_name: 'Коллективное парение в хаммаме «Бархатный пар востока»'
+      web_place: 'АЭРОХАММАМ, 1 этаж'
+      time_delta: '00:01:00'
+      content_zone: 'zone_6'
+      offset_0: '00:00:00'
+      offset_1: '-00:05:00'
+      offset_2: '-00:10:00'
+      offset_3: '-00:15:00'
+      url_file_mp3_0: ''
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/barhatnyj_par_vostoka/mp3_1.mp3'
+      url_file_mp3_2: ''
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/barhatnyj_par_vostoka/mp3_3.mp3'
+      url_file_txt_0: ''
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/barhatnyj_par_vostoka/txt_1.txt'
+      url_file_txt_2: ''
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/barhatnyj_par_vostoka/txt_3.txt'
