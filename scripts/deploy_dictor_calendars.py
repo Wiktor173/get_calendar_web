@@ -209,7 +209,7 @@ async def run_deploy(ha_url: str, token: str, target_cals: dict[str, str], dry_r
 
 def main():
     parser = argparse.ArgumentParser(description="Деплой local_calendar и меток dictor_events в Home Assistant")
-    parser.add_argument("--customize", type=Path, default=Path("/config/customize.yaml"), help="Путь к YAML с блоком customize")
+    parser.add_argument("--customize", type=Path, default=Path("/config/includes/calendar/calendar_dictor_cast_1.yml"), help="Путь к YAML с блоком customize")
     parser.add_argument("--url", default=os.environ.get("HA_URL", "http://127.0.0.1:8123"), help="URL Home Assistant")
     parser.add_argument("--token", default=os.environ.get("HA_TOKEN", ""), help="Long-Lived Access Token")
     parser.add_argument("--dry-run", action="store_true", help="Режим проверки без внесения изменений")

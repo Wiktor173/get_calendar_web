@@ -17,7 +17,7 @@ except ImportError:
     print("[ERROR] Требуется библиотека PyYAML: pip install pyyaml", file=sys.stderr)
     sys.exit(1)
 
-API_SCHEDULE_URL = "https://aeroterms.ru"
+API_SCHEDULE_URL = "https://aeroterms.ru/ajax/getSchedule.php"
 
 # Таблица транслитерации (соответствует правилам проекта: ъ/ь опускаются, э -> eh)
 TRANSLIT_MAP = {
@@ -109,7 +109,7 @@ def fetch_schedule() -> list[dict]:
 
 def main():
     parser = argparse.ArgumentParser(description="Генератор недостающих сущностей для Events Dictor")
-    parser.add_argument("--customize", type=Path, default=Path("/config/customize.yaml"), help="Путь к файлу customize.yaml")
+    parser.add_argument("--customize", type=Path, default=Path("/config/includes/calendar/calendar_dictor_cast_1.yml"), help="Путь к YAML-файлу словаря (customize)")
     parser.add_argument("--www-dir", type=Path, default=Path("/config/www/dictor"), help="Базовая папка медиафайлов")
     parser.add_argument("--create-dirs", action="store_true", help="Создать папки и пустые txt-заготовки в --www-dir")
     parser.add_argument("--out", type=Path, default=None, help="Сохранить сгенерированный YAML в файл")

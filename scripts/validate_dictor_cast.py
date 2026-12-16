@@ -6,9 +6,9 @@ import urllib.request
 import json
 import yaml
 
-CUSTOMIZE_PATH = Path("/config/customize.yaml")  # Укажите путь к файлу customize
+CUSTOMIZE_PATH = Path("/config/includes/calendar/calendar_dictor_cast_1.yml")  # Укажите путь к файлу customize
 WWW_ROOT = Path("/config/www")
-API_SCHEDULE_URL = "https://aeroterms.ru"
+API_SCHEDULE_URL = "https://aeroterms.ru/ajax/getSchedule.php"
 
 REQUIRED_KEYS = {
     "friendly_name", "web_name", "web_place", "time_delta", "content_zone",
