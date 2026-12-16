@@ -1,15 +1,15 @@
 # =============================================================================
 # ПАКЕТ «Мероприятия» — голосовые напоминания о событиях аквапарка
 #
-# ВЕРСИЯ: 2026-12-13d
+# ВЕРСИЯ: 1.1.1
 #
-# ПРОВЕРКА ВЕРСИИ: строка старта в журнале содержит [ред.2026-12-13d].
+# ПРОВЕРКА ВЕРСИИ: строка старта в журнале содержит [ред.1.1.1].
 # Если её в журнале нет — работает СТАРАЯ копия: заменить файл целиком и
 # перезапустить HA. Точечные reload-сервисы есть (rest_command.reload,
 # shell_command.reload, script.reload и т.п.), но пакет целиком
 # применяется рестартом: counter/input_*/timer перезагрузки не имеют.
 #
-# Описание логики, установки, сущностей и журнал фиксов 1–16 —
+# Описание логики, установки, сущностей и журнал фиксов 1–18 —
 # TECH_SPEC.md (§5–§8, §10). Требования: HA 2024.10+ (triggers/actions),
 # label_entities() (2024.4+).
 # =============================================================================
@@ -117,7 +117,7 @@ script:
       calendar.dictor / calendar.microphone. debug=true — прогон без
       создания событий (счётчики не растут), verbose=true — подробный лог.
       Режимы задаются выключателями input_boolean.events_dictor_debug /
-      events_dictor_verbose (или полями вызова). Редакция 2026-12-13d.
+      events_dictor_verbose (или полями вызова). Редакция 1.1.1.
     mode: single
     # ⚠️ Поля БЕЗ selector — селектор в HA опционален, а его отсутствие
     # исключает класс ошибок «Only one type can be specified» целиком
@@ -183,7 +183,7 @@ script:
         data:
           level: info
           message: >-
-            Мероприятия: старт синхронизации [ред.2026-12-13d] (label={{ label }},
+            Мероприятия: старт синхронизации [ред.1.1.1] (label={{ label }},
             max_attempts={{ max_attempts }}, debug={{ debug | bool(false) }},
             verbose={{ verbose | bool(false) }})
 
@@ -1156,9 +1156,11 @@ script:
               value: "{{ events_total }}"
             target:
               entity_id: counter.events_api_count
+          # Число событий расписания, для которых найден шаблон (совпадает
+          # с «найдено» в итоге прогона; повтор события учитывается дважды).
           - action: counter.set_value
             data:
-              value: "{{ st.matched | unique | list | count }}"
+              value: "{{ st.matched | count }}"
             target:
               entity_id: counter.events_calendars_found
           - action: counter.set_value
@@ -1406,11 +1408,14 @@ template:
             continue_on_error: true
       # Слияние доступных ответов в day_events: недоступный календарь =
       # ключа нет (шаблоны ниже читают ТОЛЬКО через .get()-цепочки —
-      # пустой список вместо ошибки, фикс 13).
+      # пустой список вместо ошибки, фикс 13). Ответ calendar.get_events
+      # уже словарь вида {'calendar.<slug>': {'events': [...]}} — класть
+      # его внутрь одноимённого ключа нельзя (иначе двойная вложенность
+      # и .get('events') всегда пустой, фикс 18).
       - variables:
           day_events: >-
-            {{ {} | combine({'calendar.dictor': dictor_day} if dictor_day is defined and dictor_day is mapping else {})
-                   | combine({'calendar.microphone': mic_day} if mic_day is defined and mic_day is mapping else {}) }}
+            {{ (dictor_day if dictor_day is defined and dictor_day is mapping else {})
+               | combine(mic_day if mic_day is defined and mic_day is mapping else {}) }}
       # Есть ли на сегодня незаконченные события -> выбирает интервал таймера
       - variables:
           upcoming: >-
