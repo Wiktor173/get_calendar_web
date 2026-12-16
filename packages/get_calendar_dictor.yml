@@ -1,145 +1,17 @@
 # =============================================================================
 # ПАКЕТ «Мероприятия» — голосовые напоминания о событиях аквапарка
 #
-# ВЕРСИЯ: 2026-12-13d — содержит ВСЕ накопленные фиксы:
-#   (1) fields без selector; (2) sensor: ед. число в template;
-#   (3) URL /ajax/ getTime/getSchedule.php; (4) нормализация debug/verbose
-#   в первом блоке variables (default+bool — без warning'ей на undefined);
-#   (5) st = обычный dict + мутации через | combine;
-#   (6) двухуровневый матчинг web_place + срез кавычек ("..."/«...») на
-#   ОБОИХ сторонах; (7) автоматизации id == alias;
-#   (8) counter.configure -> counter.set_value (сервис configure удалён из HA);
-#   (9) debug/verbose — выключатели input_boolean.events_dictor_debug /
-#   events_dictor_verbose (поля вызова тоже работают; режим = ИЛИ);
-#   (10) sensor.events_calendars_total — живой счётчик ВСЕХ календарей-
-#   источников с меткой dictor_events; перевычисляется ТОЛЬКО по событию
-#   изменения реестра сущностей (плюс один раз при старте HA) — БЕЗ
-#   периодического опроса; имя латиницей, единый стиль пакета;
-#   (11) статусный блок БЕЗ time_pattern — цикл на таймере
-#   timer.events_status_refresh: 5 мин при активных событиях сегодня,
-#   30 мин в простое; вне цикла — по синхронизации, старту HA и
-#   изменениям календарей.
-#   (12) events_dictor_daily_reset «догоняет» пропущенную полночь:
-#   триггеры 00:00 И старт HA + защита по дате последнего сброса
-#   (input_datetime.events_counters_reset_day) — счётчики дня обнуляются
-#   ровно ОДИН РАЗ в сутки, даже если в полночь HA был выключен или
-#   перезагружался (time-триггер не срабатывает задним числом); при
-#   перезапусках HA среди дня счётчики НЕ трогаются.
-#   (13) шаблоны статусного блока устойчивы к недоступному календарю:
-#   day_events читается через .get(...)-цепочки. Если calendar.dictor
-#   недоступен (старт HA, календарь ещё не загрузился/ics не успел
-#   обновиться), ответ calendar.get_events НЕ содержит его ключа — раньше
-#   это роняло рендер (TemplateError 'dict object' has no attribute
-#   'calendar.dictor' + спам в журнале), теперь недоступный календарь =
-#   пустой список до момента, когда он снова появится (state-триггер
-#   на calendar.* перерисует сенсоры автоматически).
-#   (14) шторм недоступного календаря переживается тихо и честно:
-#   (а) в статусном блоке get_events вызывается по каждому календарю
-#   ОТДЕЛЬНО и только если он доступен (has_value) — недоступная цель
-#   больше не даёт warning «Referenced entities ... missing» на каждом
-#   цикле; ответы сливаются в day_events (шаблоны фиксa 13 не менялись);
-#   (б) calendar-триггеры статуса с debounce 10 с — массовое удаление
-#   событий заставляет ics-календарь ~20-30 с мигать unavailable/available,
-#   без debounce это десятки лишних перезапусков цикла;
-#   (в) events_dictor_clear_today при недоступном календаре пишет
-#   предупреждение «очистка ... ПРОПУЩЕНА» вместо ложного «найдено 0»
-#   (раньше молча пропускал — легко решить, что всё удалено).
-#   (15) has_mp3 проверяет ФАЙЛ, а не только URL (fix 2026-12-13c): путь из
-#   url_file_mp3_N (часть после /local/) проверяет shell_command
-#   events_mp3_probe — sh -c 'test -s "/config/www/<путь>"', ответ
-#   stdout=EXISTS/MISSING через response_variable (рестарт не нужен,
-#   shell_command.reload). rest_command в этой роли НЕ годится: бинарный
-#   mp3 он «не может декодировать как текст» (UnicodeDecodeError ->
-#   исключение -> response_variable не определён), а текстового 200 для
-#   mp3 не бывает. Шаблонная команда shell_command выполняется БЕЗ шелла
-#   (shlex+exec), поэтому оболочка вызывается явно (sh -c). Не-/local/
-#   URL не проверяются (считаются существующими). Нет файла -> «Микрофон»
-#   (prefix «Микрофон», location = place); файл есть -> «Диктор».
-#   (16) дедуп ветки «Микрофон» НАПРЯМУЮ учитывает и ТЕКСТ (descr_text):
-#   у PAY=Y события без mp3 оба offset'а (−5 и −15) дают ОДИНАКОВУЮ пару
-#   «Микрофон HH:MM <place>» + location=<place>, и offset_3 гасился как
-#   «дубликат» — напоминание −15 мин терялось (fix 2026-12-13d). Теперь
-#   дубликат = совпадение summary + location + description (txt_1 и txt_3
-#   различаются); защита от повторных прогонов сохраняется (descr при
-#   реране тот же). Ограничение: если txt_1 и txt_3 идентичны/отсутствуют
-#   (descr = имя события), offset_3 по-прежнему гасится — остаётся одно
-#   напоминание −5 мин. Fallback-ветка «Диктор» не тронута (location там
-#   = mp3_N, различается по offset'ам сам).
+# ВЕРСИЯ: 2026-12-13d
+#
 # ПРОВЕРКА ВЕРСИИ: строка старта в журнале содержит [ред.2026-12-13d].
 # Если её в журнале нет — работает СТАРАЯ копия: заменить файл целиком и
-# перезапустить HA (rest_command перезагрузке по отдельности не подлежит).
+# перезапустить HA. Точечные reload-сервисы есть (rest_command.reload,
+# shell_command.reload, script.reload и т.п.), но пакет целиком
+# применяется рестартом: counter/input_*/timer перезагрузки не имеют.
 #
-# ЛОГИКА (§3–§5):
-#   - расписание aeroterms.ru (getTime.php / getSchedule.php) -> напоминания в
-#     calendar.dictor (дикторка по start события играет mp3 из location) и
-#     calendar.microphone (воркер делает TTS из description);
-#   - PAY=Y -> offset_1 и offset_3, иначе offset_1; пустой offset_N -> пропуск;
-#     offset хранится СО ЗНАКОМ ('-00:05:00' = за 5 минут до начала, как в
-#     calendar_dictor_cast_1.yml): номинал слота = начало события + offset_N;
-#   - длительность блока и шаг поиска = time_delta календаря-источника; поиск
-#     двунаправленный: base -> блок «назад» -> блок «вперёд», всего
-#     <= max_attempts попыток; позиция свободна, если: нет пересечений
-#     с событиями целевого календаря, slot_end <= event_start,
-#     slot_start > now + 2 мин (§7.2);
-#   - есть валидный mp3 (url_file_mp3_N) -> цель «Диктор», prefix «Диктор»,
-#     location = mp3_url; нет mp3 -> сразу «Микрофон», prefix «Микрофон»,
-#     location = place; нет слота в «Дикторе» -> fallback в «Микрофон»,
-#     при fallback prefix и location СОХРАНЯЮТСЯ (микрофонный воркер читает
-#     только description); нет и там -> пропуск (счётчик «занятость»);
-#   - summary = «{Диктор|Микрофон} {HH:MM события} {place}»,
-#     description = содержимое txt_url (404/пусто -> ev_name);
-#   - дедуп по паре (summary + location) в ОБОИХ целевых календарях (§7.1) —
-#     защита от дублей при повторных прогонах (очистка только ручная);
-#   - debug=true — полный прогон без создания, счётчики не растут (поле
-#     вызова ИЛИ выключатель input_boolean.events_dictor_debug);
-#   - verbose=true — DEBUG-строки по каждому событию/offset'у (поле вызова
-#     ИЛИ выключатель input_boolean.events_dictor_verbose);
-#   - «Очистить сегодня» — удалить ВСЕ события за сегодня (вручную).
-#
-# УСТАНОВКА:
-#   1) Положить файл в packages (homeassistant: packages: ...).
-#   2) URL API подтверждены живым запросом 2026-10-22: оба эндпоинта живут
-#      под /ajax/ и отдают JSON ровно той структуры, что в §3.
-#   3) Лейбл «dictor_events» на исходных календарях (+ calendar.dictor и
-#      calendar.microphone). Customize-атрибуты (web_name, web_place,
-#      time_delta, offset_1..3, url_file_mp3_*, url_file_txt_*) — из
-#      calendar_dictor_cast_1.yml, в пакет НЕ входят.
-#   4) После первой перезагрузки задать время автосинхронизации в
-#      input_datetime.events_autosync_time (до этого автозапуск не сработает).
-#      Выключатели Debug-прогон / Подробный лог создаются пакетом
-#      автоматически и действуют на любой прогон (кнопка, автосинк, сервис).
-#   5) Внешние задачи (не код): залить txt-файлы в /config/www/dictor/*/
-#      (сейчас 24/24 запроса — 404), завести источник для «Страна чудес».
-#   6) Скрипт events_dictor_clear_today использует кастомную интеграцию
-#      ics_calendar_tools (list_events/delete_event по uid) — как в
-#      сауна-системе.
-#
-# СУЩНОСТИ:
-#   script.events_dictor_sync (поля label/max_attempts/debug/verbose; режимы
-#     debug/verbose также задаются выключателями input_boolean) —
-#     это и есть «Синхронизация сейчас»;
-#   script.events_dictor_clear_today — «Очистить напоминания сегодня»;
-#   script.events_dictor_reset_counters — сброс всех счётчиков;
-#   counter.events_api_count, counter.events_created_today,
-#     counter.events_calendars_found, counter.events_created_last_run,
-#     counter.events_skipped_busy, counter.events_skipped_dedup,
-#     counter.events_skipped_past, counter.events_not_found;
-#   sensor.events_calendars_total — всего календарей-источников с меткой
-#     (дефолт dictor_events; без calendar.dictor/microphone); список —
-#     в атрибуте entities;
-#   input_datetime.events_autosync_time, input_datetime.events_last_sync,
-#     input_datetime.events_counters_reset_day,
-#     input_text.events_last_result;
-#   timer.events_status_refresh — таймер цикла обновления статусных
-#     сенсоров (интервалы 5/30 мин задаются в actions шаблонного блока);
-#   input_boolean.events_dictor_debug («Debug-прогон»),
-#     input_boolean.events_dictor_verbose («Подробный лог»);
-#   sensor.events_status (последний результат, время последней синхронизации,
-#     списки событий на сегодня), sensor.events_nearest_dictor,
-#     sensor.events_time_to_dictor, sensor.events_nearest_microphone,
-#     sensor.events_time_to_microphone.
-#
-# Требования: HA 2024.10+ (синтаксис triggers/actions), label_entities() (2024.4+).
+# Описание логики, установки, сущностей и журнал фиксов 1–16 —
+# TECH_SPEC.md (§5–§8, §10). Требования: HA 2024.10+ (triggers/actions),
+# label_entities() (2024.4+).
 # =============================================================================
 
 rest_command:

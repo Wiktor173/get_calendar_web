@@ -36,8 +36,8 @@ views:
                 name: Синхронизировать сейчас
                 icon: mdi:play-circle-outline
                 tap_action:
-                  action: call-service
-                  service: script.events_dictor_sync
+                  action: perform-action
+                  perform_action: script.events_dictor_sync
                 hold_action:
                   action: none
 
@@ -45,8 +45,8 @@ views:
                 name: Очистить напоминания сегодня
                 icon: mdi:delete-sweep-outline
                 tap_action:
-                  action: call-service
-                  service: script.events_dictor_clear_today
+                  action: perform-action
+                  perform_action: script.events_dictor_clear_today
                   confirmation:
                     text: >-
                       Удалить ВСЕ запланированные на сегодня напоминания из
@@ -167,8 +167,8 @@ views:
             name: Сбросить все счётчики
             icon: mdi:counter
             tap_action:
-              action: call-service
-              service: script.events_dictor_reset_counters
+              action: perform-action
+              perform_action: script.events_dictor_reset_counters
               confirmation:
                 text: Обнулить все 8 счётчиков статистики?
 

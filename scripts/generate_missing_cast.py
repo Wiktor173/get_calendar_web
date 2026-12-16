@@ -200,13 +200,13 @@ def main():
       offset_2: '-00:10:00'
       offset_3: '-00:15:00'
       url_file_mp3_0: ''
-      url_file_mp3_1: 'http://127.0.0{slug}/mp3_1.mp3'
+      url_file_mp3_1: 'http://127.0.0.1:8123/local/dictor/{slug}/mp3_1.mp3'
       url_file_mp3_2: ''
-      url_file_mp3_3: 'http://127.0.0{slug}/mp3_3.mp3'
+      url_file_mp3_3: 'http://127.0.0.1:8123/local/dictor/{slug}/mp3_3.mp3'
       url_file_txt_0: ''
-      url_file_txt_1: 'http://127.0.0{slug}/txt_1.txt'
+      url_file_txt_1: 'http://127.0.0.1:8123/local/dictor/{slug}/txt_1.txt'
       url_file_txt_2: ''
-      url_file_txt_3: 'http://127.0.0{slug}/txt_3.txt'"""
+      url_file_txt_3: 'http://127.0.0.1:8123/local/dictor/{slug}/txt_3.txt'"""
         yaml_blocks.append(block)
 
         if args.create_dirs:
