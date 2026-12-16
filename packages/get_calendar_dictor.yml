@@ -1,15 +1,15 @@
 # =============================================================================
 # ПАКЕТ «Мероприятия» — голосовые напоминания о событиях аквапарка
 #
-# ВЕРСИЯ: 1.1.1
+# ВЕРСИЯ: 1.2.0
 #
-# ПРОВЕРКА ВЕРСИИ: строка старта в журнале содержит [ред.1.1.1].
+# ПРОВЕРКА ВЕРСИИ: строка старта в журнале содержит [ред.1.2.0].
 # Если её в журнале нет — работает СТАРАЯ копия: заменить файл целиком и
 # перезапустить HA. Точечные reload-сервисы есть (rest_command.reload,
 # shell_command.reload, script.reload и т.п.), но пакет целиком
 # применяется рестартом: counter/input_*/timer перезагрузки не имеют.
 #
-# Описание логики, установки, сущностей и журнал фиксов 1–18 —
+# Описание логики, установки, сущностей и журнал фиксов 1–19 —
 # TECH_SPEC.md (§5–§8, §10). Требования: HA 2024.10+ (triggers/actions),
 # label_entities() (2024.4+).
 # =============================================================================
@@ -117,7 +117,7 @@ script:
       calendar.dictor / calendar.microphone. debug=true — прогон без
       создания событий (счётчики не растут), verbose=true — подробный лог.
       Режимы задаются выключателями input_boolean.events_dictor_debug /
-      events_dictor_verbose (или полями вызова). Редакция 1.1.1.
+      events_dictor_verbose (или полями вызова). Редакция 1.2.0.
     mode: single
     # ⚠️ Поля БЕЗ selector — селектор в HA опционален, а его отсутствие
     # исключает класс ошибок «Only one type can be specified» целиком
@@ -183,7 +183,7 @@ script:
         data:
           level: info
           message: >-
-            Мероприятия: старт синхронизации [ред.1.1.1] (label={{ label }},
+            Мероприятия: старт синхронизации [ред.1.2.0] (label={{ label }},
             max_attempts={{ max_attempts }}, debug={{ debug | bool(false) }},
             verbose={{ verbose | bool(false) }})
 
@@ -343,7 +343,10 @@ script:
                   {% endfor %}
                   {{ ns.found or ns.found0 or '' }}
 
-            # -- NOT FOUND: warning + счётчик + пропуск события ------------------
+            # -- NOT FOUND (фикс 19, ТЗ ред. 16.12.2026): warning + счётчик;
+            #    событие НЕ пропускается, а идёт в ветку «Микрофон» по
+            #    дефолтам (offset_1/-00:05:00, offset_3/-00:15:00, time_delta
+            #    00:01:00, mp3/txt пустые -> description = ev_name) -----------
             - if:
                 - condition: template
                   value_template: "{{ source_cal == '' }}"
@@ -354,14 +357,19 @@ script:
                     message: >-
                       Мероприятия: "{{ ev_name }}" ({{ ev_place }}) PAY={{ pay }}
                       source=NOT FOUND — нет календаря с таким web_name/web_place
-                      в лейбле «{{ label }}»
+                      в лейбле «{{ label }}» — событие идёт в ветку «Микрофон»
                 - variables:
                     st: "{{ st | default({}, true) | combine({'notfound': (st.notfound | int(0)) + 1}) }}"
+                - if:
+                    - condition: template
+                      value_template: "{{ not debug }}"
+                  then:
+                    - action: counter.increment
+                      target:
+                        entity_id: counter.events_not_found
             - variables:
                 st: >-
                   {{ st | default({}, true) | combine({'matched': st.matched | default([], true) + [source_cal]}) if source_cal != '' else st }}
-            - condition: template
-              value_template: "{{ source_cal != '' }}"
 
             # -- verbose-лог события ----------------------------------------------
             - if:
@@ -402,18 +410,26 @@ script:
                   - variables:
                       idx: "{{ repeat.item }}"
                   - variables:
+                      # NOT FOUND (source_cal == ''): шаблона нет, атрибуты негде взять —
+                      # дефолты ТЗ (фикс 19): offset_1 = -00:05:00, offset_3 =
+                      # -00:15:00, time_delta = 00:01:00; mp3/txt пустые ->
+                      # has_mp3=false -> ветка «Микрофон», description = ev_name
                       offset_raw: >-
-                        {{ state_attr(source_cal, 'offset_' ~ idx)
-                           | default('', true) | string | trim }}
+                        {{ (state_attr(source_cal, 'offset_' ~ idx)
+                            | default('', true) | string | trim)
+                           if source_cal != ''
+                           else ('-00:15:00' if idx == '3' else '-00:05:00') }}
                       delta_raw: >-
                         {{ state_attr(source_cal, 'time_delta')
                            | default('00:01:00', true) | string }}
                       mp3_url: >-
-                        {{ state_attr(source_cal, 'url_file_mp3_' ~ idx)
-                           | default('', true) | string | trim }}
+                        {{ (state_attr(source_cal, 'url_file_mp3_' ~ idx)
+                            | default('', true) | string | trim)
+                           if source_cal != '' else '' }}
                       txt_url: >-
-                        {{ state_attr(source_cal, 'url_file_txt_' ~ idx)
-                           | default('', true) | string | trim }}
+                        {{ (state_attr(source_cal, 'url_file_txt_' ~ idx)
+                            | default('', true) | string | trim)
+                           if source_cal != '' else '' }}
 
                   # пустой offset_N -> пропуск (§3)
                   - if:
@@ -541,6 +557,21 @@ script:
                                     and txt_response.content is string
                                     and (txt_response.content | length) > 0
                                  else ev_name }}
+
+                  # -- 5.2.5а различение description для offset_3 без txt (фикс 19):
+                  #    если текст не получен (NOT FOUND или txt пустой/404) и это
+                  #    слот offset_3 (PAY=Y), в конец description пишется « -15» —
+                  #    иначе дедуп «Микрофона» (summary + location + description)
+                  #    гасит напоминание за 15 минут. description ограничен
+                  #    255 символами — обрезаем (для « -15» оставляем 251 символ)
+                  - variables:
+                      descr_text: >-
+                        {% set base = descr_text | default('', true) | string | trim %}
+                        {% if idx == '3' and base == (ev_name | string | trim) %}
+                          {{ base[:251] ~ ' -15' }}
+                        {% else %}
+                          {{ base[:255] }}
+                        {% endif %}
 
                   # -- verbose: параметры offset'а --------------------------------
                   - if:
