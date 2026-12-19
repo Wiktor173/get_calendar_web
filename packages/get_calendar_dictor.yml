@@ -691,7 +691,7 @@ script:
                                 {% set s = item.summary | string | trim
                                    | replace('\u00a0', ' ') | replace('\u2011', '-')
                                    | regex_replace('\s+', ' ') %}
-                                {% set l = item.location | string | trim
+                                {% set l = item.get('location', '') | string | trim
                                    | replace('\u00a0', ' ') | regex_replace('\s+', ' ') %}
                                 {% if s == n_sum and l == n_loc %}
                                   {% set cnt.n = cnt.n + 1 %}
@@ -902,7 +902,7 @@ script:
                                 {% set s = item.summary | string | trim
                                    | replace('\u00a0', ' ') | replace('\u2011', '-')
                                    | regex_replace('\s+', ' ') %}
-                                {% set l = item.location | string | trim
+                                {% set l = item.get('location', '') | string | trim
                                    | replace('\u00a0', ' ') | regex_replace('\s+', ' ') %}
                                 {% set d = (item.description | default('', true)) | string | trim
                                    | replace('\u00a0', ' ') | regex_replace('\s+', ' ') %}
@@ -1366,7 +1366,7 @@ template:
                 {% set ns.ev = ev %}
               {% endif %}
             {% endfor %}
-            {{ ((ns.ev.location or '') if ns.ev else '') }}
+            {{ (ns.ev.get('location', '') if ns.ev else '') }}
 
       # Минуты до ближайшего события Диктора (unknown — если событий нет)
       - name: Events time to dictor
@@ -1428,7 +1428,7 @@ template:
                 {% set ns.ev = ev %}
               {% endif %}
             {% endfor %}
-            {{ ((ns.ev.location or '') if ns.ev else '') }}
+            {{ (ns.ev.get('location', '') if ns.ev else '') }}
 
       # Минуты до ближайшего события Микрофона
       - name: Events time to microphone
