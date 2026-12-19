@@ -1,7 +1,7 @@
 # 📢 Events Dictor — Автоматизация голосовых оповещений для Home Assistant
 
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.10%2B-41BDF5)
-![Version](https://img.shields.io/badge/Version-1.2.0-2496ED)
+![Version](https://img.shields.io/badge/Version-1.3.0-2496ED)
 ![License](https://img.shields.io/badge/License-Apache%202.0-blue)
 
 Пакет автоматизации для **Home Assistant**, предназначенный для автоматического импорта ежедневного расписания акватермального комплекса (`aeroterms.ru`), сопоставления активностей с локальными шаблонами и планирования голосовых анонсов по двум каналам воспроизведения:

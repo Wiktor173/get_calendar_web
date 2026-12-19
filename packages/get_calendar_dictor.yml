@@ -1,15 +1,15 @@
 # =============================================================================
 # ПАКЕТ «Мероприятия» — голосовые напоминания о событиях аквапарка
 #
-# ВЕРСИЯ: 1.2.0
+# ВЕРСИЯ: 1.3.0
 #
-# ПРОВЕРКА ВЕРСИИ: строка старта в журнале содержит [ред.1.2.0].
+# ПРОВЕРКА ВЕРСИИ: строка старта в журнале содержит [ред.1.3.0].
 # Если её в журнале нет — работает СТАРАЯ копия: заменить файл целиком и
 # перезапустить HA. Точечные reload-сервисы есть (rest_command.reload,
 # shell_command.reload, script.reload и т.п.), но пакет целиком
 # применяется рестартом: counter/input_*/timer перезагрузки не имеют.
 #
-# Описание логики, установки, сущностей и журнал фиксов 1–19 —
+# Описание логики, установки, сущностей и журнал фиксов 1–20 —
 # TECH_SPEC.md (§5–§8, §10). Требования: HA 2024.10+ (triggers/actions),
 # label_entities() (2024.4+).
 # =============================================================================
@@ -117,7 +117,7 @@ script:
       calendar.dictor / calendar.microphone. debug=true — прогон без
       создания событий (счётчики не растут), verbose=true — подробный лог.
       Режимы задаются выключателями input_boolean.events_dictor_debug /
-      events_dictor_verbose (или полями вызова). Редакция 1.2.0.
+      events_dictor_verbose (или полями вызова). Редакция 1.3.0.
     mode: single
     # ⚠️ Поля БЕЗ selector — селектор в HA опционален, а его отсутствие
     # исключает класс ошибок «Only one type can be specified» целиком
@@ -129,8 +129,8 @@ script:
         description: "Метка группы исходных календарей"
         default: dictor_events
       max_attempts:
-        description: "Лимит попыток поиска свободного слота (всего, обе стороны)"
-        default: 30
+        description: "Лимит попыток поиска свободного слота (назад от расчётного времени)"
+        default: 10
       debug:
         description: >-
           Отладка: полный прогон без создания событий
@@ -148,7 +148,7 @@ script:
           microphone_cal: calendar.microphone
       - variables:
           label: "{{ label | default('dictor_events', true) }}"
-          max_attempts: "{{ max_attempts | default(30) | int(30) }}"
+          max_attempts: "{{ max_attempts | default(10) | int(10) }}"
           # debug/verbose нормализуем здесь, а не в fields: при запуске без
           # данных (автоматизация/сервис) HA НЕ подставляет дефолты полей.
           # ВАЖНО: форма "{{ debug | bool(false) }}" вызывает фильтр bool НА
@@ -183,7 +183,7 @@ script:
         data:
           level: info
           message: >-
-            Мероприятия: старт синхронизации [ред.1.2.0] (label={{ label }},
+            Мероприятия: старт синхронизации [ред.1.3.0] (label={{ label }},
             max_attempts={{ max_attempts }}, debug={{ debug | bool(false) }},
             verbose={{ verbose | bool(false) }})
 
@@ -473,19 +473,22 @@ script:
                       # номинал слота = начало события + offset (§5.1)
                       base_start_ts: "{{ start_ts + offset_sec }}"
 
-                  # -- 5.2.3 past-guard: номинал в прошлом -> пропуск (§7.2) ------
+                  # -- 5.2.3 past-guard: номинал раньше now+16 мин -> пропуск
+                  #    (§7.2; фикс 21: пол 16 минут вместо 2 — календарные
+                  #    триггеры платформы опрашивают события раз в 15 минут,
+                  #    окна раньше now+16 мин воркер не успевает подхватить)
                   - if:
                       - condition: template
                         value_template: >-
-                          {{ base_start_ts <= (as_timestamp(now()) + 120) }}
+                          {{ base_start_ts < (as_timestamp(now()) + 960) }}
                     then:
                         - action: system_log.write
                           data:
                             level: info
                             message: >-
                               Мероприятия: "{{ ev_name }}" offset_{{ idx }}
-                              ({{ base_start_ts | timestamp_local }}) уже в
-                              прошлом — пропуск
+                              ({{ base_start_ts | timestamp_local }}) раньше
+                              чем через 16 минут от текущего момента — пропуск
                         - variables:
                             st: "{{ st | default({}, true) | combine({'past': (st.past | int(0)) + 1}) }}"
                         - if:
@@ -497,7 +500,7 @@ script:
                                   entity_id: counter.events_skipped_past
                   - condition: template
                     value_template: >-
-                      {{ base_start_ts > (as_timestamp(now()) + 120) }}
+                      {{ base_start_ts >= (as_timestamp(now()) + 960) }}
 
                   # -- 5.2.4 проверка mp3-файла (fix 13.12.2026c) ------------------
                   # Раньше has_mp3 = только «URL задан» — незалитый mp3 давал
@@ -508,9 +511,7 @@ script:
                   # (sh -c 'test -s "/config/www/<путь из URL>"') и отвечает
                   # stdout=EXISTS/MISSING (response_variable). Локальный
                   # путь = часть URL после /local/. Не-/local/ URL не
-                  # проверяются (считаются существующими). При fallback из
-                  # «Диктора» prefix и location СОХРАНЯЮТСЯ (§5) — микрофонный
-                  # воркер читает только description.
+                  # проверяются (считаются существующими).
                   - variables:
                       mp3_is_local: >-
                         {{ mp3_url is string and mp3_url.startswith('http')
@@ -537,12 +538,34 @@ script:
                       ev_location: "{{ mp3_url if has_mp3 else ev_place }}"
 
                   # -- 5.2.5 текст напоминания из txt (404/пусто -> имя, §5) ------
+                  # фикс 20 (18.12.2026, с сервера): локальный txt проверяется
+                  # events_mp3_probe (универсальный test -s). Нет файла ->
+                  # rest_command не вызывается, warning rest_command 404 не
+                  # пишется; descr_text остаётся ev_name. Не-/local/ URL идут
+                  # на загрузку как раньше.
                   - variables:
                       descr_text: "{{ ev_name }}"
+                      txt_is_local: >-
+                        {{ txt_url is string and txt_url.startswith('http')
+                           and '/local/' in txt_url }}
                   - if:
                       - condition: template
-                        value_template: >-
-                          {{ txt_url is string and txt_url.startswith('http') }}
+                        value_template: "{{ txt_is_local }}"
+                    then:
+                        - action: shell_command.events_mp3_probe
+                          data:
+                            probe_rel: "{{ txt_url.split('/local/')[1] }}"
+                          response_variable: txt_probe
+                          continue_on_error: true
+                  - variables:
+                      has_txt: >-
+                        {{ txt_url is string and txt_url.startswith('http')
+                           and (txt_probe is defined
+                                and (txt_probe.stdout | default('')) == 'EXISTS'
+                                if txt_is_local else true) }}
+                  - if:
+                      - condition: template
+                        value_template: "{{ has_txt }}"
                     then:
                         - action: rest_command.events_get_text
                           data:
@@ -589,16 +612,21 @@ script:
                               descr_len={{ descr_text | length }}
 
                   # ================================================================
-                  # -- 5.2.6 ВЕТКА «ДИКТОР» (mp3 есть): дедуп -> слот ->
-                  #    создание; слота нет -> fallback в «Микрофон»
+                  # -- 5.2.6 ВЕТКА «ДИКТОР» (mp3 есть): дедуп -> слот в
+                  #    общем эфире -> создание; свободного окна нет ->
+                  #    пропуск (busy)
                   # ================================================================
                   - if:
                       - condition: template
                         value_template: "{{ has_mp3 }}"
                     then:
+                        # фикс 21: эфир ОБЩИЙ для «Диктора» и «Микрофона» —
+                        # занятость окна проверяется по событиям ОБОИХ
+                        # календарей за день (air_list), дедуп — по своему
+                        # каналу (dictor_day / mic_day), §5.5
                         - action: calendar.get_events
                           target:
-                            entity_id: "{{ dictor_cal }}"
+                            entity_id: "{{ [dictor_cal, microphone_cal] }}"
                           data:
                             start_date_time: >-
                               {{ (base_start_ts
@@ -606,26 +634,42 @@ script:
                                  | timestamp_local }}
                             end_date_time: >-
                               {{ (start_ts + 3600) | timestamp_local }}
-                          response_variable: target_events
+                          response_variable: air_events
                           continue_on_error: true
                         - variables:
                             # fix 09.12.2026: фильтр по дню номинала — в дедупе
                             # и слот-поиске участвуют только события ТОГО ЖЕ дня;
                             # иначе вчерашние с тем же summary+location гасят
                             # сегодняшние как «дубликаты» (было: 8 из 22)
-                            search_list: >-
+                            dictor_day: >-
                               {% set day = (base_start_ts | timestamp_local)[:10] %}
                               {% set ns = namespace(out=[]) %}
-                              {% for item in (target_events.get(dictor_cal, {})
+                              {% for item in (air_events.get(dictor_cal, {})
                                  .get('events', [])
-                                 if target_events is defined
-                                    and target_events is mapping else []) %}
+                                 if air_events is defined
+                                    and air_events is mapping else []) %}
                                 {% if (item.start | string)[:10] == day %}
                                   {% set ns.out = ns.out + [item] %}
                                 {% endif %}
                               {% endfor %}
                               {{ ns.out }}
-                        # дедуп (summary + location) — §7.1
+                            mic_day: >-
+                              {% set day = (base_start_ts | timestamp_local)[:10] %}
+                              {% set ns = namespace(out=[]) %}
+                              {% for item in (air_events.get(microphone_cal, {})
+                                 .get('events', [])
+                                 if air_events is defined
+                                    and air_events is mapping else []) %}
+                                {% if (item.start | string)[:10] == day %}
+                                  {% set ns.out = ns.out + [item] %}
+                                {% endif %}
+                              {% endfor %}
+                              {{ ns.out }}
+                        - variables:
+                            # общий эфир = события обоих каналов за день
+                            air_list: "{{ dictor_day + mic_day }}"
+                        # дедуп «Диктора» (summary + location = MP3-файл) —
+                        # сверка со своим каналом, §5.5/§7.1
                         # fix 09.12.2026: нормализация ключа дедупа (trim, NBSP/дефис,
                         # схлопывание пробелов) — байт-в-байт equalto ломается
                         # на дрейфе текста API PLACE (хвостовые пробелы)
@@ -637,7 +681,7 @@ script:
                               {% set n_loc = ev_location | string | trim
                                  | replace('\u00a0', ' ') | regex_replace('\s+', ' ') %}
                               {% set cnt = namespace(n=0) %}
-                              {% for item in search_list %}
+                              {% for item in dictor_day %}
                                 {% set s = item.summary | string | trim
                                    | replace('\u00a0', ' ') | replace('\u2011', '-')
                                    | regex_replace('\s+', ' ') %}
@@ -671,21 +715,21 @@ script:
                         - condition: template
                           value_template: "{{ not is_dup }}"
 
-                        # -- поиск свободного слота (§5.4): k=0..max_attempts-1,
-                        #    на каждом k сначала НАЗАД (base - k*delta, если
-                        #    slot_start > now+2мин), потом ВПЕРЁД
-                        #    (base + k*delta, только если slot_end <= start);
-                        #    слот свободен, если нет пересечений с search_list
+                        # -- поиск свободного окна в ОБЩЕМ эфире (§5.5):
+                        #    только НАЗАД от расчётного времени,
+                        #    k=0..max_attempts-1, шаг delta; окно не ближе
+                        #    now+16 мин; свободно, если нет пересечений с
+                        #    air_list (события ОБОИХ календарей за день)
                         - variables:
                             slot_result: >-
-                              {% set ns = namespace(status='NOT_FOUND', start_ts=-1, k=-1, dir='') %}
-                              {% set min_ts = as_timestamp(now()) + 120 %}
+                              {% set ns = namespace(status='NOT_FOUND', start_ts=-1, k=-1) %}
+                              {% set min_ts = as_timestamp(now()) + 960 %}
                               {% for k in range(0, max_attempts) %}
                                 {% if ns.status == 'NOT_FOUND' %}
                                   {% set back_ts = base_start_ts - (k * delta_sec) %}
-                                  {% if back_ts > min_ts %}
+                                  {% if back_ts >= min_ts %}
                                     {% set free = namespace(ok=true) %}
-                                    {% for item in search_list %}
+                                    {% for item in air_list %}
                                       {% set its = as_timestamp(item.start) | float(-1) %}
                                       {% set ite = as_timestamp(item.end) | float(-1) %}
                                       {% if its >= 0 and ite > its
@@ -698,40 +742,17 @@ script:
                                       {% set ns.status = 'FOUND' %}
                                       {% set ns.start_ts = back_ts %}
                                       {% set ns.k = k %}
-                                      {% set ns.dir = 'back' if k > 0 else 'base' %}
-                                    {% endif %}
-                                  {% endif %}
-                                {% endif %}
-                                {% if ns.status == 'NOT_FOUND' %}
-                                  {% set fwd_ts = base_start_ts + (k * delta_sec) %}
-                                  {% if k > 0 and (fwd_ts + delta_sec) <= start_ts %}
-                                    {% set free = namespace(ok=true) %}
-                                    {% for item in search_list %}
-                                      {% set its = as_timestamp(item.start) | float(-1) %}
-                                      {% set ite = as_timestamp(item.end) | float(-1) %}
-                                      {% if its >= 0 and ite > its
-                                            and fwd_ts < ite
-                                            and (fwd_ts + delta_sec) > its %}
-                                        {% set free.ok = false %}
-                                      {% endif %}
-                                    {% endfor %}
-                                    {% if free.ok %}
-                                      {% set ns.status = 'FOUND' %}
-                                      {% set ns.start_ts = fwd_ts %}
-                                      {% set ns.k = k %}
-                                      {% set ns.dir = 'fwd' %}
                                     {% endif %}
                                   {% endif %}
                                 {% endif %}
                               {% endfor %}
                               {{ {'status': ns.status, 'start_ts': ns.start_ts,
-                                  'k': ns.k, 'dir': ns.dir} }}
+                                  'k': ns.k} }}
                         - variables:
                             slot_status: "{{ slot_result.status }}"
                             slot_start_ts: "{{ slot_result.start_ts | float(-1) }}"
                             slot_end_ts: "{{ (slot_result.start_ts | float(-1)) + delta_sec }}"
                             slot_k: "{{ slot_result.k | int(-1) }}"
-                            slot_dir: "{{ slot_result.dir }}"
 
                         # -- слот найден -> создание (debug: только лог) ----------
                         - if:
@@ -764,7 +785,7 @@ script:
                                         message: >-
                                           Мероприятия: создано {{ dictor_cal }}
                                           ({{ ev_name }}, offset_{{ idx }},
-                                          k={{ slot_k }}/{{ slot_dir }})
+                                          k={{ slot_k }})
                                           {{ slot_start_ts | timestamp_local }}–
                                           {{ slot_end_ts | timestamp_local }}
                                 else:
@@ -775,204 +796,30 @@ script:
                                           Мероприятия: ОТЛАДКА — создание
                                           пропущено, {{ dictor_cal }}
                                           ({{ ev_name }}, offset_{{ idx }},
-                                          слот был бы k={{ slot_k }}/{{ slot_dir }},
+                                          слот был бы k={{ slot_k }},
                                           {{ slot_start_ts | timestamp_local }})
                           else:
-                              # -- слота в «Дикторе» нет -> fallback (§5) -------
+                              # фикс 21: fallback «Диктор -> Микрофон» удалён —
+                              # эфир общий для обоих каналов, перенос в другой
+                              # канал окно не освобождает. Свободного окна
+                              # раньше расчётного времени нет -> напоминание
+                              # отбрасывается (events_skipped_busy, §5.5)
+                              - variables:
+                                  st: "{{ st | default({}, true) | combine({'busy': (st.busy | int(0)) + 1}) }}"
+                              - if:
+                                  - condition: template
+                                    value_template: "{{ not debug }}"
+                                then:
+                                    - action: counter.increment
+                                      target:
+                                        entity_id: counter.events_skipped_busy
                               - action: system_log.write
                                 data:
                                   level: warning
                                   message: >-
                                     Мероприятия: {{ 'ОТЛАДКА: ' if debug else '' }}свободный
-                                    слот в {{ dictor_cal }} не найден для
-                                    "{{ ev_name }}" (offset_{{ idx }})
-                                    — fallback в {{ microphone_cal }}
-                              - action: calendar.get_events
-                                target:
-                                  entity_id: "{{ microphone_cal }}"
-                                data:
-                                  start_date_time: >-
-                                    {{ (base_start_ts
-                                        - (max_attempts * delta_sec) - 86400)
-                                       | timestamp_local }}
-                                  end_date_time: >-
-                                    {{ (start_ts + 3600) | timestamp_local }}
-                                response_variable: fallback_events
-                                continue_on_error: true
-                              - variables:
-                                  # fix 09.12.2026: фильтр по дню номинала (см. выше)
-                                  search_list: >-
-                                    {% set day = (base_start_ts | timestamp_local)[:10] %}
-                                    {% set ns = namespace(out=[]) %}
-                                    {% for item in (fallback_events.get(microphone_cal, {})
-                                       .get('events', [])
-                                       if fallback_events is defined
-                                          and fallback_events is mapping else []) %}
-                                      {% if (item.start | string)[:10] == day %}
-                                        {% set ns.out = ns.out + [item] %}
-                                      {% endif %}
-                                    {% endfor %}
-                                    {{ ns.out }}
-                              - variables:
-                                  # fix 09.12.2026: нормализация ключа дедупа (см. Диктор)
-                                  fb_dup: >-
-                                    {% set n_sum = ev_summary | string | trim
-                                       | replace('\u00a0', ' ') | replace('\u2011', '-')
-                                       | regex_replace('\s+', ' ') %}
-                                    {% set n_loc = ev_location | string | trim
-                                       | replace('\u00a0', ' ') | regex_replace('\s+', ' ') %}
-                                    {% set cnt = namespace(n=0) %}
-                                    {% for item in search_list %}
-                                      {% set s = item.summary | string | trim
-                                         | replace('\u00a0', ' ') | replace('\u2011', '-')
-                                         | regex_replace('\s+', ' ') %}
-                                      {% set l = item.location | string | trim
-                                         | replace('\u00a0', ' ') | regex_replace('\s+', ' ') %}
-                                      {% if s == n_sum and l == n_loc %}
-                                        {% set cnt.n = cnt.n + 1 %}
-                                      {% endif %}
-                                    {% endfor %}
-                                    {{ cnt.n > 0 }}
-                              - if:
-                                  - condition: template
-                                    value_template: "{{ fb_dup }}"
-                                then:
-                                    - action: system_log.write
-                                      data:
-                                        level: info
-                                        message: >-
-                                          Мероприятия: "{{ ev_summary }}" уже
-                                          есть в {{ microphone_cal }} (fallback)
-                                          — дубликат не создаём (offset_{{ idx }})
-                                    - variables:
-                                        st: "{{ st | default({}, true) | combine({'dedup': (st.dedup | int(0)) + 1}) }}"
-                                    - if:
-                                        - condition: template
-                                          value_template: "{{ not debug }}"
-                                      then:
-                                          - action: counter.increment
-                                            target:
-                                              entity_id: counter.events_skipped_dedup
-                                else:
-                                    - variables:
-                                        fb_slot: >-
-                                          {% set ns = namespace(status='NOT_FOUND', start_ts=-1, k=-1) %}
-                                          {% set min_ts = as_timestamp(now()) + 120 %}
-                                          {% for k in range(0, max_attempts) %}
-                                            {% if ns.status == 'NOT_FOUND' %}
-                                              {% set back_ts = base_start_ts - (k * delta_sec) %}
-                                              {% if back_ts > min_ts %}
-                                                {% set free = namespace(ok=true) %}
-                                                {% for item in search_list %}
-                                                  {% set its = as_timestamp(item.start) | float(-1) %}
-                                                  {% set ite = as_timestamp(item.end) | float(-1) %}
-                                                  {% if its >= 0 and ite > its
-                                                        and back_ts < ite
-                                                        and (back_ts + delta_sec) > its %}
-                                                    {% set free.ok = false %}
-                                                  {% endif %}
-                                                {% endfor %}
-                                                {% if free.ok %}
-                                                  {% set ns.status = 'FOUND' %}
-                                                  {% set ns.start_ts = back_ts %}
-                                                  {% set ns.k = k %}
-                                                {% endif %}
-                                              {% endif %}
-                                            {% endif %}
-                                            {% if ns.status == 'NOT_FOUND' %}
-                                              {% set fwd_ts = base_start_ts + (k * delta_sec) %}
-                                              {% if k > 0 and (fwd_ts + delta_sec) <= start_ts %}
-                                                {% set free = namespace(ok=true) %}
-                                                {% for item in search_list %}
-                                                  {% set its = as_timestamp(item.start) | float(-1) %}
-                                                  {% set ite = as_timestamp(item.end) | float(-1) %}
-                                                  {% if its >= 0 and ite > its
-                                                        and fwd_ts < ite
-                                                        and (fwd_ts + delta_sec) > its %}
-                                                    {% set free.ok = false %}
-                                                  {% endif %}
-                                                {% endfor %}
-                                                {% if free.ok %}
-                                                  {% set ns.status = 'FOUND' %}
-                                                  {% set ns.start_ts = fwd_ts %}
-                                                  {% set ns.k = k %}
-                                                {% endif %}
-                                              {% endif %}
-                                            {% endif %}
-                                          {% endfor %}
-                                          {{ {'status': ns.status,
-                                              'start_ts': ns.start_ts, 'k': ns.k} }}
-                                    - variables:
-                                        fb_status: "{{ fb_slot.status }}"
-                                        fb_start_ts: "{{ fb_slot.start_ts | float(-1) }}"
-                                        fb_end_ts: "{{ (fb_slot.start_ts | float(-1)) + delta_sec }}"
-                                        fb_k: "{{ fb_slot.k | int(-1) }}"
-                                    - if:
-                                        - condition: template
-                                          value_template: "{{ fb_status == 'FOUND' }}"
-                                      then:
-                                          - variables:
-                                              st: "{{ st | default({}, true) | combine({'created': (st.created | int(0)) + 1}) }}"
-                                          - if:
-                                              - condition: template
-                                                value_template: "{{ not debug }}"
-                                            then:
-                                                - action: calendar.create_event
-                                                  target:
-                                                    entity_id: "{{ microphone_cal }}"
-                                                  data:
-                                                    start_date_time: >-
-                                                      {{ fb_start_ts | timestamp_local }}
-                                                    end_date_time: >-
-                                                      {{ fb_end_ts | timestamp_local }}
-                                                    summary: "{{ ev_summary }}"
-                                                    description: "{{ descr_text }}"
-                                                    location: "{{ ev_location }}"
-                                                - action: counter.increment
-                                                  target:
-                                                    entity_id: counter.events_created_today
-                                                - action: system_log.write
-                                                  data:
-                                                    level: info
-                                                    message: >-
-                                                      Мероприятия: создано
-                                                      {{ microphone_cal }}
-                                                      ({{ ev_name }},
-                                                      offset_{{ idx }}, fallback,
-                                                      k={{ fb_k }})
-                                                      {{ fb_start_ts | timestamp_local }}–
-                                                      {{ fb_end_ts | timestamp_local }}
-                                            else:
-                                                - action: system_log.write
-                                                  data:
-                                                    level: info
-                                                    message: >-
-                                                      Мероприятия: ОТЛАДКА —
-                                                      создание в
-                                                      {{ microphone_cal }}
-                                                      пропущено ({{ ev_name }},
-                                                      offset_{{ idx }}, fallback,
-                                                      слот был бы k={{ fb_k }},
-                                                      {{ fb_start_ts | timestamp_local }})
-                                      else:
-                                          - variables:
-                                              st: "{{ st | default({}, true) | combine({'busy': (st.busy | int(0)) + 1}) }}"
-                                          - if:
-                                              - condition: template
-                                                value_template: "{{ not debug }}"
-                                            then:
-                                                - action: counter.increment
-                                                  target:
-                                                    entity_id: counter.events_skipped_busy
-                                          - action: system_log.write
-                                            data:
-                                              level: warning
-                                              message: >-
-                                                Мероприятия: {{ 'ОТЛАДКА: ' if debug else '' }}свободный
-                                                слот не найден ни в {{ dictor_cal }},
-                                                ни в {{ microphone_cal }} для
-                                                "{{ ev_name }}" (offset_{{ idx }})
-                                                — пропуск
+                                    слот в общем эфире не найден для
+                                    "{{ ev_name }}" (offset_{{ idx }}) — пропуск
 
                   # ================================================================
                   # -- 5.2.7 ВЕТКА «МИКРОФОН» НАПРЯМУЮ (mp3 нет):
@@ -982,9 +829,13 @@ script:
                       - condition: template
                         value_template: "{{ not has_mp3 }}"
                     then:
+                        # фикс 21: эфир ОБЩИЙ для «Диктора» и «Микрофона» —
+                        # занятость окна проверяется по событиям ОБОИХ
+                        # календарей за день (air_list), дедуп — по своему
+                        # каналу (dictor_day / mic_day), §5.5
                         - action: calendar.get_events
                           target:
-                            entity_id: "{{ microphone_cal }}"
+                            entity_id: "{{ [dictor_cal, microphone_cal] }}"
                           data:
                             start_date_time: >-
                               {{ (base_start_ts
@@ -992,22 +843,40 @@ script:
                                  | timestamp_local }}
                             end_date_time: >-
                               {{ (start_ts + 3600) | timestamp_local }}
-                          response_variable: mic_events
+                          response_variable: air_events
                           continue_on_error: true
                         - variables:
-                            # fix 09.12.2026: фильтр по дню номинала (см. выше)
-                            search_list: >-
+                            # fix 09.12.2026: фильтр по дню номинала — в дедупе
+                            # и слот-поиске участвуют только события ТОГО ЖЕ дня;
+                            # иначе вчерашние с тем же summary+location гасят
+                            # сегодняшние как «дубликаты» (было: 8 из 22)
+                            dictor_day: >-
                               {% set day = (base_start_ts | timestamp_local)[:10] %}
                               {% set ns = namespace(out=[]) %}
-                              {% for item in (mic_events.get(microphone_cal, {})
+                              {% for item in (air_events.get(dictor_cal, {})
                                  .get('events', [])
-                                 if mic_events is defined
-                                    and mic_events is mapping else []) %}
+                                 if air_events is defined
+                                    and air_events is mapping else []) %}
                                 {% if (item.start | string)[:10] == day %}
                                   {% set ns.out = ns.out + [item] %}
                                 {% endif %}
                               {% endfor %}
                               {{ ns.out }}
+                            mic_day: >-
+                              {% set day = (base_start_ts | timestamp_local)[:10] %}
+                              {% set ns = namespace(out=[]) %}
+                              {% for item in (air_events.get(microphone_cal, {})
+                                 .get('events', [])
+                                 if air_events is defined
+                                    and air_events is mapping else []) %}
+                                {% if (item.start | string)[:10] == day %}
+                                  {% set ns.out = ns.out + [item] %}
+                                {% endif %}
+                              {% endfor %}
+                              {{ ns.out }}
+                        - variables:
+                            # общий эфир = события обоих каналов за день
+                            air_list: "{{ dictor_day + mic_day }}"
                         - variables:
                             # fix 09.12.2026: нормализация ключа дедупа (см. Диктор);
                             # fix 13.12.2026: в ключ добавлен descr_text — у PAY=Y
@@ -1023,7 +892,7 @@ script:
                               {% set n_dscr = descr_text | string | trim
                                  | replace('\u00a0', ' ') | regex_replace('\s+', ' ') %}
                               {% set cnt = namespace(n=0) %}
-                              {% for item in search_list %}
+                              {% for item in mic_day %}
                                 {% set s = item.summary | string | trim
                                    | replace('\u00a0', ' ') | replace('\u2011', '-')
                                    | regex_replace('\s+', ' ') %}
@@ -1060,14 +929,14 @@ script:
                           value_template: "{{ not is_dup }}"
                         - variables:
                             slot_result: >-
-                              {% set ns = namespace(status='NOT_FOUND', start_ts=-1, k=-1, dir='') %}
-                              {% set min_ts = as_timestamp(now()) + 120 %}
+                              {% set ns = namespace(status='NOT_FOUND', start_ts=-1, k=-1) %}
+                              {% set min_ts = as_timestamp(now()) + 960 %}
                               {% for k in range(0, max_attempts) %}
                                 {% if ns.status == 'NOT_FOUND' %}
                                   {% set back_ts = base_start_ts - (k * delta_sec) %}
-                                  {% if back_ts > min_ts %}
+                                  {% if back_ts >= min_ts %}
                                     {% set free = namespace(ok=true) %}
-                                    {% for item in search_list %}
+                                    {% for item in air_list %}
                                       {% set its = as_timestamp(item.start) | float(-1) %}
                                       {% set ite = as_timestamp(item.end) | float(-1) %}
                                       {% if its >= 0 and ite > its
@@ -1080,40 +949,17 @@ script:
                                       {% set ns.status = 'FOUND' %}
                                       {% set ns.start_ts = back_ts %}
                                       {% set ns.k = k %}
-                                      {% set ns.dir = 'back' if k > 0 else 'base' %}
-                                    {% endif %}
-                                  {% endif %}
-                                {% endif %}
-                                {% if ns.status == 'NOT_FOUND' %}
-                                  {% set fwd_ts = base_start_ts + (k * delta_sec) %}
-                                  {% if k > 0 and (fwd_ts + delta_sec) <= start_ts %}
-                                    {% set free = namespace(ok=true) %}
-                                    {% for item in search_list %}
-                                      {% set its = as_timestamp(item.start) | float(-1) %}
-                                      {% set ite = as_timestamp(item.end) | float(-1) %}
-                                      {% if its >= 0 and ite > its
-                                            and fwd_ts < ite
-                                            and (fwd_ts + delta_sec) > its %}
-                                        {% set free.ok = false %}
-                                      {% endif %}
-                                    {% endfor %}
-                                    {% if free.ok %}
-                                      {% set ns.status = 'FOUND' %}
-                                      {% set ns.start_ts = fwd_ts %}
-                                      {% set ns.k = k %}
-                                      {% set ns.dir = 'fwd' %}
                                     {% endif %}
                                   {% endif %}
                                 {% endif %}
                               {% endfor %}
                               {{ {'status': ns.status, 'start_ts': ns.start_ts,
-                                  'k': ns.k, 'dir': ns.dir} }}
+                                  'k': ns.k} }}
                         - variables:
                             slot_status: "{{ slot_result.status }}"
                             slot_start_ts: "{{ slot_result.start_ts | float(-1) }}"
                             slot_end_ts: "{{ (slot_result.start_ts | float(-1)) + delta_sec }}"
                             slot_k: "{{ slot_result.k | int(-1) }}"
-                            slot_dir: "{{ slot_result.dir }}"
                         - if:
                             - condition: template
                               value_template: "{{ slot_status == 'FOUND' }}"
@@ -1144,7 +990,7 @@ script:
                                         message: >-
                                           Мероприятия: создано {{ microphone_cal }}
                                           ({{ ev_name }}, offset_{{ idx }},
-                                          k={{ slot_k }}/{{ slot_dir }})
+                                          k={{ slot_k }})
                                           {{ slot_start_ts | timestamp_local }}–
                                           {{ slot_end_ts | timestamp_local }}
                                 else:
@@ -1155,7 +1001,7 @@ script:
                                           Мероприятия: ОТЛАДКА — создание
                                           пропущено, {{ microphone_cal }}
                                           ({{ ev_name }}, offset_{{ idx }},
-                                          слот был бы k={{ slot_k }}/{{ slot_dir }},
+                                          слот был бы k={{ slot_k }},
                                           {{ slot_start_ts | timestamp_local }})
                           else:
                               - variables:
@@ -1172,7 +1018,7 @@ script:
                                   level: warning
                                   message: >-
                                     Мероприятия: {{ 'ОТЛАДКА: ' if debug else '' }}свободный
-                                    слот в {{ microphone_cal }} не найден для
+                                    слот в общем эфире не найден для
                                     "{{ ev_name }}" (offset_{{ idx }}) — пропуск
 
       # -- 6. Финализация -------------------------------------------------------
